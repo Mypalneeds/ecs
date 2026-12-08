@@ -5,7 +5,8 @@ exec(open(os.path.join(os.path.dirname(__file__),"redirects.py")).read())
 OUT=sys.argv[1]; D=os.path.dirname(__file__)
 os.makedirs(f"{OUT}/assets/img",exist_ok=True)
 shutil.copy(f"{D}/site.css",f"{OUT}/assets/site.css"); shutil.copy(f"{D}/site.js",f"{OUT}/assets/site.js")
-open(f"{OUT}/assets/img/.gitkeep","w").write("")
+for f in os.listdir(f"{D}/../images"):
+    if f.endswith(".webp"): shutil.copy(f"{D}/../images/{f}",f"{OUT}/assets/img/{f}")
 open(f"{OUT}/favicon.svg","w").write('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="6" fill="#0a2a6b"/><rect x="5" y="7" width="4" height="18" fill="#d7182a"/><text x="11" y="23" font-family="Arial" font-weight="700" font-size="14" fill="#fff">ES</text></svg>')
 # .htaccess
 L=["# ecs.com.ng: Apache / cPanel config. Generated from the 8 Dec 2026 crawl (149 URLs).","Options -Indexes","ErrorDocument 404 /404.html","ErrorDocument 410 /410.html","","<IfModule mod_rewrite.c>","RewriteEngine On",

@@ -16,8 +16,21 @@ NAV=[("About","/about/"),("Businesses","/businesses/"),("Industries","/industrie
 PAGES=[]
 def logo():
     return '<a class="logo" href="/" aria-label="ECS Group home"><svg viewBox="0 0 74 40" width="60" height="32" aria-hidden="true"><rect x="0" y="6" width="8" height="28" fill="var(--red)"/><text x="14" y="31" font-family="Archivo,Arial,sans-serif" font-weight="800" font-size="29" letter-spacing="-1" fill="currentColor">ECS</text></svg><span>Group</span></a>'
+IMGDIR=os.path.join(os.path.dirname(os.path.abspath(__file__)),"..","images")
+ALT=json.load(open(os.path.join(IMGDIR,"alt-text.json"))) if os.path.exists(os.path.join(IMGDIR,"alt-text.json")) else {}
 def img(name,alt,cls="ph",eager=False):
-    return f'<div class="{cls}" data-l="{E(alt)}"><img src="/assets/img/{name}.webp" alt="{E(alt)}" {"fetchpriority=high" if eager else "loading=lazy"} decoding="async" onerror="this.remove()"></div>'
+    alt=ALT.get(name,alt)
+    big=os.path.join(IMGDIR,name+".webp")
+    if not os.path.exists(big):
+        return f'<div class="{cls}" data-l="{E(alt)}"></div>'
+    from PIL import Image
+    w,h=Image.open(big).size
+    small=[f for f in os.listdir(IMGDIR) if f.startswith(name+"-") and f.endswith(".webp")]
+    srcset=""
+    if small:
+        sw=Image.open(os.path.join(IMGDIR,small[0])).size[0]
+        srcset=f' srcset="/assets/img/{small[0]} {sw}w, /assets/img/{name}.webp {w}w" sizes="(max-width:900px) 100vw, 50vw"'
+    return f'<div class="{cls} has" data-l=""><img src="/assets/img/{name}.webp"{srcset} width="{w}" height="{h}" alt="{E(alt)}" {"fetchpriority=high" if eager else "loading=lazy"} decoding="async"></div>'
 def page(path,title,desc,body,crumbs=None,extra_ld=None,h1=None,noindex=False,prio="0.7"):
     url=SITE+path
     graph=[ORG,{"@type":"WebPage","@id":url+"#page","url":url,"name":title,"description":desc,"isPartOf":{"@type":"WebSite","@id":SITE+"/#site","url":SITE+"/","name":"ECS Group","publisher":{"@id":SITE+"/#org"}},"about":{"@id":SITE+"/#org"},"inLanguage":"en-NG","dateModified":TODAY}]

@@ -32,7 +32,7 @@ Home, About, Leadership, Businesses (hub + FERS, EPS Nigeria, Foodpack Solutions
 
 ## Before launch
 
-1. **Images**: add WebP files to `site/assets/img/` using the names in the image prompt doc. Pages show tinted blocks until then.
+1. **Images**: add WebP files to `images/` (not `site/`, which the build wipes); alt text goes in `images/alt-text.json`. 10 of 24 are in; using the names in the image prompt doc. Pages show tinted blocks until then.
 2. **Logo**: copy the official logo to `site/assets/logo.png` (schema points to it); the header uses an SVG wordmark.
 3. **ECS to confirm**: registered address (old site says 1, Cowbell Way; FERS, EPS and Foodpack say 1 Limca Way), CBS phone number, leadership names and bios, current certificates, LinkedIn page.
 4. **Analytics**: add the GA4 tag once ECS provides the property ID.
