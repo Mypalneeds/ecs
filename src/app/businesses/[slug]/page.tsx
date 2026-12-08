@@ -54,7 +54,7 @@ export default async function BusinessPage({ params }: { params: Promise<{ slug:
         kicker={
           <span className="flex items-center gap-2">
             {BIZ_LOGO[b.key] ? (
-              <span className="grid h-9 w-9 place-items-center rounded-full" style={{ background: BIZ_LOGO[b.key]!.onDark ? b.accent : "transparent" }}>
+              <span className="grid h-9 w-9 place-items-center rounded-full" style={{ background: BIZ_LOGO[b.key]!.onDark ? b.accent : "#fff" }}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={BIZ_LOGO[b.key]!.src} alt={`${b.name} logo`} width={36} height={36} className="h-8 w-8 object-contain" />
               </span>

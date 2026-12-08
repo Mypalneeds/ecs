@@ -1,8 +1,10 @@
 import PageHeader from "@/components/PageHeader";
 import Img, { hasImage } from "@/components/Img";
 import { CtaBand } from "@/components/Blocks";
+import Testimonials from "@/components/Testimonials";
 import { JsonLd } from "@/components/ui";
-import { TESTIMONIALS, byKey, type BusinessKey } from "@/lib/content";
+import { byKey, type BusinessKey } from "@/lib/content";
+import { Arrow, External } from "@/components/ui";
 import { graph, pageMeta } from "@/lib/seo";
 import { CASES, CLIENT_LOGOS } from "@/lib/assets";
 
@@ -13,8 +15,8 @@ export const metadata = pageMeta("/projects/", T, D);
 const GROUPS: { id: string; title: string; k: BusinessKey; image?: string; items: string[] }[] = [
   { id: "retail", title: "Retail, kitchen and bakery fit-outs", k: "fers", image: "projects-retail", items: ["Hartleys Supermarket, Lagos", "Market Square Supermarket, Lagos", "Ponitec Supermarket", "Blenco Supermarket", "Jendol Supermarket, Lagos", "Winnie Supermarket, Lagos", "Spices Bakery, Delta", "Abbys Bakery, Abuja"] },
   { id: "warehousing", title: "Warehouse racking and storage", k: "eps-nigeria", image: "projects-warehouse", items: ["DAG Industries (Bajaj), Lagos", "CFAO Group, Côte d'Ivoire and Cameroon", "May and Baker Nigeria Plc, Lagos", "SKG Pharma, Lagos", "Cummins West Africa, Lagos"] },
-  { id: "packaging", title: "Food packaging", k: "foodpack-solutions", items: ["Kellogg Tolaram Nigeria", "Nestlé", "KFC", "Cold Stone Creamery", "Pinkberry"] },
-  { id: "promotions", title: "Promotions and branding", k: "creative-branding-solutions", items: ["Nestlé", "Unilever", "Cadbury", "Diageo", "Procter & Gamble", "Promasidor", "Pepsi (Lagos City Marathon promotions)"] },
+  { id: "packaging", title: "Food packaging", k: "foodpack-solutions", image: "foodpack-g1", items: ["Kellogg Tolaram Nigeria", "Nestlé", "KFC", "Cold Stone Creamery", "Pinkberry"] },
+  { id: "promotions", title: "Promotions and branding", k: "creative-branding-solutions", image: "work-pos", items: ["Nestlé", "Unilever", "Cadbury", "Diageo", "Procter & Gamble", "Promasidor", "Pepsi (Lagos City Marathon promotions)"] },
 ];
 
 export default function Projects() {
@@ -62,48 +64,43 @@ export default function Projects() {
         </div>
       </section>
       <section className="section">
-        <div className="container-x space-y-16">
-          {GROUPS.map((g) => {
-            const b = byKey(g.k);
-            const img = g.image && hasImage(g.image);
-            return (
-              <div key={g.id} id={g.id} className="grid scroll-mt-24 gap-10 border-t border-line pt-12 lg:grid-cols-12">
-                <div className="lg:col-span-4">
-                  <p className="flex items-center gap-2 text-sm text-muted">
-                    <span className="h-2 w-2 rounded-full" style={{ background: b.accent }} />
-                    {b.name}
-                  </p>
-                  <h2 className="mt-3 text-2xl font-semibold">{g.title}</h2>
-                  <a href={b.url} className="mt-4 inline-block text-[15px] font-medium text-navy hover:underline">More on {b.domain}</a>
-                </div>
-                <ul className={`grid gap-x-8 sm:grid-cols-2 ${img ? "lg:col-span-4" : "lg:col-span-8"}`}>
-                  {g.items.map((x) => (
-                    <li key={x} className="border-b border-line py-3 text-[17px] text-ink">{x}</li>
-                  ))}
-                </ul>
-                {img && <Img name={g.image!} alt={g.title} ratio="aspect-square" className="rounded-xl lg:col-span-4" />}
-              </div>
-            );
-          })}
-        </div>
-      </section>
-      <section id="testimonials" className="section scroll-mt-24 border-y border-line bg-paper">
         <div className="container-x">
-          <h2 className="text-[28px] font-semibold sm:text-[32px]">What clients say</h2>
-          <div className="mt-12 grid gap-x-10 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
-            {TESTIMONIALS.map((t) => (
-              <figure key={t.who}>
-                <blockquote className="text-[17px] leading-relaxed text-ink">“{t.quote}”</blockquote>
-                <figcaption className="mt-4 text-sm">
-                  <span className="font-medium text-ink">{t.who}</span>
-                  <span className="block text-muted">Client of {byKey(t.business).name}</span>
-                </figcaption>
-              </figure>
-            ))}
+          <div className="mb-12 max-w-2xl">
+            <p className="eyebrow text-brand-red">By business</p>
+            <h2 className="mt-4 text-[32px] leading-[1.1] font-semibold sm:text-[44px]">Who we have worked for</h2>
           </div>
-          <p className="mt-12 text-sm text-muted">Quotes were given when the businesses traded as ECS Retail, ECS Warehousing and ECS Foodpack.</p>
+          <div className="grid gap-6 md:grid-cols-2">
+            {GROUPS.map((g) => {
+              const b = byKey(g.k);
+              const img = g.image && hasImage(g.image);
+              return (
+                <article key={g.id} id={g.id} className="group flex scroll-mt-28 flex-col overflow-hidden rounded-3xl border border-line bg-white shadow-[0_24px_48px_-32px_rgba(11,18,32,0.35)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_36px_64px_-32px_rgba(11,18,32,0.45)]">
+                  <div className="relative isolate h-56 overflow-hidden">
+                    {img && <Img name={g.image!} alt={g.title} ratio="" sizes="(max-width: 768px) 100vw, 50vw" className="!absolute inset-0 -z-20 [&_img]:transition-transform [&_img]:duration-700 group-hover:[&_img]:scale-105" />}
+                    <div className="absolute inset-0 -z-10 bg-gradient-to-t from-navy-950/90 via-navy-950/30 to-transparent" />
+                    <span className="absolute top-4 left-4 rounded-full px-3 py-1 text-xs font-semibold text-white" style={{ background: b.accent }}>{b.name}</span>
+                    <h3 className="absolute inset-x-6 bottom-5 text-2xl font-semibold text-white">{g.title}</h3>
+                  </div>
+                  <div className="flex flex-1 flex-col p-6">
+                    <ul className="flex flex-wrap gap-2">
+                      {g.items.map((x) => (
+                        <li key={x} className="rounded-full border px-3.5 py-1.5 text-[14px] font-medium text-ink" style={{ borderColor: `${b.accent}55`, background: `${b.accent}0d` }}>
+                          {x}
+                        </li>
+                      ))}
+                    </ul>
+                    <div className="mt-auto flex flex-wrap gap-5 pt-6 text-[15px] font-medium">
+                      <a href={`/businesses/${b.key}/`} className="inline-flex items-center gap-1.5 text-navy">{b.name} in ECS Group <Arrow /></a>
+                      <a href={b.url} className="inline-flex items-center gap-1.5 text-muted hover:text-navy">{b.domain} <External /></a>
+                    </div>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
         </div>
       </section>
+      <Testimonials note="Quotes were given when the businesses traded as ECS Retail, ECS Warehousing and ECS Foodpack." />
       <CtaBand />
     </>
   );

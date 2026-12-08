@@ -2,9 +2,10 @@ import Link from "next/link";
 import Img, { hasImage, pick, INDUSTRY_FALLBACK } from "@/components/Img";
 import HeroSlider, { type Slide } from "@/components/HeroSlider";
 import BusinessExplorer from "@/components/BusinessExplorer";
+import Testimonials from "@/components/Testimonials";
 import { CtaBand, FaqList } from "@/components/Blocks";
 import { Arrow, External, JsonLd, SectionHead, btn } from "@/components/ui";
-import { BUSINESSES, FAQ, INDUSTRIES, TESTIMONIALS, byKey } from "@/lib/content";
+import { BUSINESSES, FAQ, INDUSTRIES, byKey } from "@/lib/content";
 import { DETAIL, GROUP_FIGURES, JOURNEY, LOCATIONS } from "@/lib/group";
 import { BIZ_LOGO, CLIENT_LOGOS, PARTNER_LOGOS, WORK } from "@/lib/assets";
 import { faqLd, graph, pageMeta } from "@/lib/seo";
@@ -295,32 +296,7 @@ export default function Home() {
       </section>
 
       {/* Testimonials */}
-      <section className="section">
-        <div className="container-x">
-          <SectionHead title="What clients say">
-            <Link href="/projects/" className="inline-flex items-center gap-1.5 font-medium text-navy">
-              Projects and clients <Arrow />
-            </Link>
-          </SectionHead>
-          <div className="grid gap-5 md:grid-cols-3">
-            {TESTIMONIALS.slice(0, 3).map((t) => {
-              const b = byKey(t.business);
-              return (
-                <figure key={t.who} className="flex flex-col rounded-2xl border border-line bg-white p-7">
-                  <svg viewBox="0 0 32 32" className="h-8 w-8" style={{ color: b.accent }} aria-hidden="true">
-                    <path fill="currentColor" d="M13 8H7a3 3 0 0 0-3 3v6a3 3 0 0 0 3 3h4v1a4 4 0 0 1-4 4v3a7 7 0 0 0 7-7V9a1 1 0 0 0-1-1Zm15 0h-6a3 3 0 0 0-3 3v6a3 3 0 0 0 3 3h4v1a4 4 0 0 1-4 4v3a7 7 0 0 0 7-7V9a1 1 0 0 0-1-1Z" />
-                  </svg>
-                  <blockquote className="mt-5 flex-1 text-[17px] leading-relaxed text-ink">{t.quote}</blockquote>
-                  <figcaption className="mt-6 border-t border-line pt-4 text-sm">
-                    <span className="block font-semibold text-ink">{t.who}</span>
-                    <span className="text-muted">Client of {b.name}</span>
-                  </figcaption>
-                </figure>
-              );
-            })}
-          </div>
-        </div>
-      </section>
+      <Testimonials limit={3} />
 
       {/* Standards */}
       <section className="section border-y border-line bg-paper">
