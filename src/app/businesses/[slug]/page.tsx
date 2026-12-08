@@ -309,9 +309,16 @@ export default async function BusinessPage({ params }: { params: Promise<{ slug:
             <h2 className="text-[28px] font-semibold sm:text-[32px]">Guides from {b.name}</h2>
             <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {d.articles.map((a) => (
-                <a key={a.href} href={a.href} className="group flex flex-col rounded-2xl border border-line p-6 hover:border-ink/30">
-                  <h3 className="text-lg leading-snug font-semibold group-hover:text-navy">{a.title}</h3>
-                  <span className="mt-auto inline-flex items-center gap-1.5 pt-6 text-sm text-muted">Read on {b.domain} <External /></span>
+                <a key={a.href} href={a.href} className="group relative isolate flex min-h-[320px] flex-col overflow-hidden rounded-2xl bg-navy-950 text-white transition-transform duration-300 hover:-translate-y-1">
+                  {a.image && <Img name={a.image} alt="" ratio="" sizes="(max-width: 640px) 100vw, 25vw" className="!absolute inset-0 -z-20 [&_img]:transition-transform [&_img]:duration-700 group-hover:[&_img]:scale-110" />}
+                  <div className="absolute inset-0 -z-10 bg-gradient-to-t from-navy-950 via-navy-950/45 to-transparent" />
+                  <span className="m-5 self-start rounded-full px-3 py-1 text-xs font-semibold" style={{ background: b.accent }}>{a.topic ?? "Guide"}</span>
+                  <div className="mt-auto p-6 pt-0">
+                    <h3 className="text-lg leading-snug font-semibold text-white">{a.title}</h3>
+                    <span className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-white/80 group-hover:text-white">
+                      Read the guide <span className="grid h-8 w-8 place-items-center rounded-full bg-white text-ink"><Arrow /></span>
+                    </span>
+                  </div>
                 </a>
               ))}
             </div>

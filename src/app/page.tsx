@@ -428,16 +428,38 @@ export default function Home() {
                 <a href="https://foodpacksolutions.com.ng/blog/" className="inline-flex items-center gap-1.5 font-medium text-navy">Foodpack blog <External /></a>
               </span>
             </SectionHead>
-            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-              {articles.map((a) => {
+            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {articles.map((a, i) => {
                 const b = byKey(a.k);
+                const feature = i === 0;
                 return (
-                  <a key={a.href} href={a.href} className="group flex flex-col rounded-2xl border border-line border-t-[3px] bg-white p-6 transition-colors hover:border-ink/30" style={{ borderTopColor: b.accent }}>
-                    <span className="text-sm font-medium" style={{ color: b.accent }}>{b.name} guide</span>
-                    <h3 className="mt-3 text-lg leading-snug font-semibold group-hover:text-navy">{a.title}</h3>
-                    <span className="mt-auto inline-flex items-center gap-1.5 pt-6 text-sm text-muted group-hover:text-navy">
-                      Read on {b.domain} <External />
-                    </span>
+                  <a
+                    key={a.href}
+                    href={a.href}
+                    className={`group relative isolate flex flex-col overflow-hidden rounded-2xl bg-navy-950 text-white shadow-[0_20px_40px_-24px_rgba(11,18,32,0.45)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_32px_60px_-28px_rgba(11,18,32,0.55)] ${
+                      feature ? "min-h-[360px] sm:col-span-2" : "min-h-[360px]"
+                    }`}
+                  >
+                    {a.image && (
+                      <Img name={a.image} alt="" ratio="" sizes={feature ? "(max-width: 1024px) 100vw, 50vw" : "(max-width: 640px) 100vw, 25vw"} className="!absolute inset-0 -z-20 [&_img]:transition-transform [&_img]:duration-700 group-hover:[&_img]:scale-110" />
+                    )}
+                    <div className="absolute inset-0 -z-10 bg-gradient-to-t from-navy-950 via-navy-950/45 to-transparent" />
+                    <div className="absolute inset-x-0 top-0 -z-10 h-1" style={{ background: b.accent }} />
+                    <div className="flex items-center justify-between gap-3 p-5">
+                      <span className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold text-white" style={{ background: b.accent }}>
+                        {a.topic ?? "Guide"}
+                      </span>
+                      <span className="rounded-full bg-white/15 px-2.5 py-1 text-xs font-medium backdrop-blur">{b.name}</span>
+                    </div>
+                    <div className="mt-auto p-6 pt-0">
+                      <h3 className={`leading-snug font-semibold text-white ${feature ? "text-2xl sm:text-[28px]" : "text-lg"}`}>{a.title}</h3>
+                      <span className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-white/80 transition-colors group-hover:text-white">
+                        Read the guide
+                        <span className="grid h-8 w-8 place-items-center rounded-full bg-white text-ink transition-transform group-hover:translate-x-1">
+                          <Arrow />
+                        </span>
+                      </span>
+                    </div>
                   </a>
                 );
               })}
