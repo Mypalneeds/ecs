@@ -1,5 +1,6 @@
 import Link from "next/link";
-import Img from "@/components/Img";
+import Img, { hasImage } from "@/components/Img";
+import HeroSlider, { type Slide } from "@/components/HeroSlider";
 import { CtaBand, FaqList } from "@/components/Blocks";
 import { Arrow, BizTag, External, JsonLd, SectionHead, btn } from "@/components/ui";
 import { BUSINESSES, CLIENTS, FAQ, INDUSTRIES, STATS, TESTIMONIALS, byKey } from "@/lib/content";
@@ -11,57 +12,60 @@ const DESC =
 
 export const metadata = pageMeta("/", TITLE, DESC);
 
+const ALL_SLIDES: Slide[] = [
+  {
+    image: "home-hero",
+    kicker: "ECS Group · Emel Corporate Solutions Limited",
+    title: "One group behind Nigeria's stores, warehouses and brands",
+    text: "Since 2009, ECS Group has equipped supermarkets, kitchens, warehouses and FMCG brands through four specialist businesses.",
+    cta: { label: "Explore our businesses", href: "/businesses/" },
+    secondary: { label: "Talk to the group", href: "/contact/" },
+  },
+  ...BUSINESSES.map((b) => ({
+    image: `business-${b.image}-hero`,
+    kicker: `${b.name} · formerly ${b.former}`,
+    title: b.short.replace(/\.$/, ""),
+    text: b.lede,
+    cta: { label: `Discover ${b.name}`, href: `/businesses/${b.key}/` },
+    secondary: { label: `Visit ${b.domain}`, href: b.url },
+    accent: b.accent,
+  })),
+];
+
 export default function Home() {
+  const slides = ALL_SLIDES.filter((s) => hasImage(s.image)).map((s) => ({ ...s, small: hasImage(`${s.image}-960x540`) ? `${s.image}-960x540.webp` : undefined }));
   return (
     <>
       <JsonLd data={graph("/", TITLE, DESC, [], [faqLd(FAQ.slice(0, 5))])} />
 
-      {/* Hero */}
-      <section className="relative isolate overflow-hidden bg-navy-950">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src="/assets/img/home-hero.webp"
-          srcSet="/assets/img/home-hero-960x540.webp 960w, /assets/img/home-hero.webp 1920w"
-          sizes="100vw"
-          alt=""
-          width={1920}
-          height={1080}
-          fetchPriority="high"
-          className="absolute inset-0 -z-10 h-full w-full object-cover"
-        />
-        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-navy-950 via-navy-950/85 to-navy-950/40" />
-        <div className="container-x py-24 sm:py-32 lg:py-36">
-          <div className="max-w-2xl">
-            <p className="text-sm font-medium text-white/70">ECS Group · Emel Corporate Solutions Limited</p>
-            <h1 className="mt-5 text-[40px] leading-[1.05] font-semibold text-white sm:text-[56px] lg:text-[64px]">
-              One group behind Nigeria&apos;s stores, warehouses and brands
-            </h1>
-            <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/80 sm:text-xl">
-              Since 2009, ECS Group has equipped supermarkets, kitchens, warehouses and FMCG brands through four specialist businesses.
-            </p>
-            <div className="mt-10 flex flex-wrap gap-3">
-              <Link href="/businesses/" className={btn.accent}>
-                Explore our businesses <Arrow />
-              </Link>
-              <Link href="/contact/" className={btn.ghostLight}>
-                Talk to the group
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
+      <HeroSlider slides={slides} />
 
-      {/* Group structure strip */}
+      {/* Businesses at a glance */}
       <section aria-label="ECS Group businesses" className="border-b border-line bg-white">
-        <div className="container-x grid divide-y divide-line sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x">
+        <div className="container-x grid gap-5 py-12 sm:grid-cols-2 lg:grid-cols-4">
           {BUSINESSES.map((b) => (
-            <Link key={b.key} href={`/businesses/${b.key}/`} className="group flex flex-col gap-2 py-8 sm:px-6 lg:first:pl-0 lg:last:pr-0">
-              <span className="h-0.5 w-8" style={{ background: b.accent }} />
-              <span className="mt-3 text-lg font-semibold text-ink">{b.name}</span>
-              <span className="text-[15px] leading-relaxed">{b.short}</span>
-              <span className="mt-auto flex items-center gap-1.5 pt-3 text-sm text-muted group-hover:text-navy">
-                Formerly {b.former} <Arrow className="transition-transform group-hover:translate-x-0.5" />
-              </span>
+            <Link
+              key={b.key}
+              href={`/businesses/${b.key}/`}
+              className="group flex flex-col overflow-hidden rounded-xl border border-line bg-white transition-colors hover:border-ink/30"
+            >
+              <div className="overflow-hidden">
+                <Img
+                  name={`business-${b.image}-card`}
+                  alt={b.short}
+                  accent={b.accent}
+                  ratio="aspect-[4/3]"
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                  className="transition-transform duration-500 group-hover:scale-[1.03]"
+                />
+              </div>
+              <div className="flex flex-1 flex-col border-t-2 p-5" style={{ borderColor: b.accent }}>
+                <span className="text-lg font-semibold text-ink">{b.name}</span>
+                <span className="mt-2 text-[15px] leading-relaxed">{b.short}</span>
+                <span className="mt-auto flex items-center gap-1.5 pt-4 text-sm text-muted group-hover:text-navy">
+                  Formerly {b.former} <Arrow className="transition-transform group-hover:translate-x-0.5" />
+                </span>
+              </div>
             </Link>
           ))}
         </div>
@@ -90,7 +94,7 @@ export default function Home() {
             {BUSINESSES.map((b, i) => (
               <article key={b.key} className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
                 <Img
-                  name={`business-${b.image}-card`}
+                  name={`business-${b.image}-hero`}
                   alt={b.short}
                   accent={b.accent}
                   ratio="aspect-[4/3]"
