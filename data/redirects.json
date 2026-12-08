@@ -1,0 +1,1045 @@
+[
+ {
+  "from": "/",
+  "title": "ECS | Manufacturing Company in Nigeria",
+  "to": "/",
+  "status": 200,
+  "group": "ECS keep"
+ },
+ {
+  "from": "/aboutus/",
+  "title": "About Us",
+  "to": "/about/",
+  "status": 301,
+  "group": "ECS about (duplicate)"
+ },
+ {
+  "from": "/aboutus-2/",
+  "title": "About Us",
+  "to": "/about/",
+  "status": 301,
+  "group": "ECS about (duplicate)"
+ },
+ {
+  "from": "/ecs-about-us/",
+  "title": "ECS - About us",
+  "to": "/about/",
+  "status": 301,
+  "group": "ECS about (duplicate)"
+ },
+ {
+  "from": "/ecs-about-us/csr/",
+  "title": "CSR",
+  "to": "/csr/",
+  "status": 301,
+  "group": "ECS CSR"
+ },
+ {
+  "from": "/mulchand-emel-asnani/",
+  "title": "Our Foundation",
+  "to": "/csr/",
+  "status": 301,
+  "group": "ECS CSR"
+ },
+ {
+  "from": "/school-books-contribution/",
+  "title": "School Books Contribution",
+  "to": "/csr/#school-books",
+  "status": 301,
+  "group": "ECS CSR"
+ },
+ {
+  "from": "/school-daily-needs-contribution/",
+  "title": "School Daily Needs Contribution",
+  "to": "/csr/#daily-needs",
+  "status": 301,
+  "group": "ECS CSR"
+ },
+ {
+  "from": "/contact/",
+  "title": "Contact",
+  "to": "/contact/",
+  "status": 200,
+  "group": "ECS keep"
+ },
+ {
+  "from": "/enquire-now/",
+  "title": "Enquire Now",
+  "to": "/contact/",
+  "status": 301,
+  "group": "ECS contact"
+ },
+ {
+  "from": "/privacy-policy-2/",
+  "title": "Privacy Policy",
+  "to": "/privacy-policy/",
+  "status": 301,
+  "group": "ECS legal"
+ },
+ {
+  "from": "/terms-conditions/",
+  "title": "Terms & Conditions",
+  "to": "/terms-conditions/",
+  "status": 200,
+  "group": "ECS keep"
+ },
+ {
+  "from": "/blog/",
+  "title": "Blog",
+  "to": "/faq/",
+  "status": 301,
+  "group": "ECS"
+ },
+ {
+  "from": "/factroy-tour/",
+  "title": "Factroy Tour",
+  "to": "https://foodpacksolutions.com.ng/about.php",
+  "status": 301,
+  "group": "Foodpack"
+ },
+ {
+  "from": "/ecs-retail/",
+  "title": "Retail | Emel Corporate Solutions Limited",
+  "to": "https://fers.com.ng/",
+  "status": 301,
+  "group": "FERS"
+ },
+ {
+  "from": "/ecs-retail-2/",
+  "title": "ecs RETAIL",
+  "to": "/projects/#retail",
+  "status": 301,
+  "group": "ECS projects"
+ },
+ {
+  "from": "/ecs-retail/project/",
+  "title": "Project",
+  "to": "/projects/#retail",
+  "status": 301,
+  "group": "ECS projects"
+ },
+ {
+  "from": "/hartleys-supermarket/",
+  "title": "HARTLEYS SUPERMARKET",
+  "to": "/projects/#retail",
+  "status": 301,
+  "group": "ECS projects"
+ },
+ {
+  "from": "/market-square-supermarket/",
+  "title": "MARKET SQUARE SUPERMARKET",
+  "to": "/projects/#retail",
+  "status": 301,
+  "group": "ECS projects"
+ },
+ {
+  "from": "/ponitec-supermarket/",
+  "title": "Ponitec Supermarket",
+  "to": "/projects/#retail",
+  "status": 301,
+  "group": "ECS projects"
+ },
+ {
+  "from": "/blenco-supermarket/",
+  "title": "Blenco Supermarket",
+  "to": "/projects/#retail",
+  "status": 301,
+  "group": "ECS projects"
+ },
+ {
+  "from": "/ecs-retail/testimonials/",
+  "title": "TESTIMONIALS",
+  "to": "/projects/#testimonials",
+  "status": 301,
+  "group": "ECS projects"
+ },
+ {
+  "from": "/our-services/",
+  "title": "OUR SERVICES",
+  "to": "https://fers.com.ng/service-center.php",
+  "status": 301,
+  "group": "FERS"
+ },
+ {
+  "from": "/supermarket-solutions/",
+  "title": "Supermarket Solutions",
+  "to": "https://fers.com.ng/supermarket-solutions.php",
+  "status": 301,
+  "group": "FERS"
+ },
+ {
+  "from": "/supermarket-solutions/shelving/",
+  "title": "Shelving",
+  "to": "https://fers.com.ng/supermarket-solutions.php",
+  "status": 301,
+  "group": "FERS"
+ },
+ {
+  "from": "/supermarket-solutions/shelving/shelves/",
+  "title": "Shelves",
+  "to": "https://fers.com.ng/products/double-sided-gondola-white",
+  "status": 301,
+  "group": "FERS"
+ },
+ {
+  "from": "/supermarket-solutions/shelving/fruit-and-vegetables/",
+  "title": "Fruit and Vegetables",
+  "to": "https://fers.com.ng/supermarket-solutions.php",
+  "status": 301,
+  "group": "FERS"
+ },
+ {
+  "from": "/supermarket-solutions/shelving/bakery-shelves/",
+  "title": "Bakery Shelves",
+  "to": "https://fers.com.ng/bakery-solutions.php",
+  "status": 301,
+  "group": "FERS"
+ },
+ {
+  "from": "/supermarket-solutions/shelving/wine-shelves/",
+  "title": "Wine Shelves",
+  "to": "https://fers.com.ng/supermarket-solutions.php",
+  "status": 301,
+  "group": "FERS"
+ },
+ {
+  "from": "/supermarket-solutions/accessories/",
+  "title": "Accessories",
+  "to": "https://fers.com.ng/products/shopping-basket-with-wheels",
+  "status": 301,
+  "group": "FERS"
+ },
+ {
+  "from": "/supermarket-solutions/checkout-counters/",
+  "title": "Checkout Counters",
+  "to": "https://fers.com.ng/products/checkout-counter",
+  "status": 301,
+  "group": "FERS"
+ },
+ {
+  "from": "/supermarket-solutions/refrigeration-solutions/",
+  "title": "REFRIGERATION SOLUTIONS",
+  "to": "https://fers.com.ng/cold-storage.php",
+  "status": 301,
+  "group": "FERS"
+ },
+ {
+  "from": "/supermarket-solutions/refrigeration-solutions/island-freezers/",
+  "title": "ISLAND FREEZERS",
+  "to": "https://fers.com.ng/products/dupla-island-freezer-550",
+  "status": 301,
+  "group": "FERS"
+ },
+ {
+  "from": "/supermarket-solutions/refrigeration-solutions/multidoor-chillers/",
+  "title": "Multidoor Chillers",
+  "to": "https://fers.com.ng/products/five-door-display-chiller",
+  "status": 301,
+  "group": "FERS"
+ },
+ {
+  "from": "/supermarket-solutions/refrigeration-solutions/multidoor-freezers/",
+  "title": "Multidoor Freezers",
+  "to": "https://fers.com.ng/cold-storage.php",
+  "status": 301,
+  "group": "FERS"
+ },
+ {
+  "from": "/supermarket-solutions/refrigeration-solutions/three-door-chillers/",
+  "title": "Three Door Chillers",
+  "to": "https://fers.com.ng/products/three-door-display-chiller",
+  "status": 301,
+  "group": "FERS"
+ },
+ {
+  "from": "/supermarket-solutions/refrigeration-solutions/open-chillers/",
+  "title": "Open chillers",
+  "to": "https://fers.com.ng/products/open-chiller-2-5m",
+  "status": 301,
+  "group": "FERS"
+ },
+ {
+  "from": "/supermarket-solutions/refrigeration-solutions/2-door-undercounter-stainless-steel-chiller/",
+  "title": "2 door undercounter stainless steel chiller",
+  "to": "https://fers.com.ng/products/2-door-under-counter-chiller",
+  "status": 301,
+  "group": "FERS"
+ },
+ {
+  "from": "/supermarket-solutions/refrigeration-solutions/2-door-stainless-steel-chiller/",
+  "title": "2 door stainless steel chiller",
+  "to": "https://fers.com.ng/products/double-door-upright-chiller",
+  "status": 301,
+  "group": "FERS"
+ },
+ {
+  "from": "/supermarket-solutions/refrigeration-solutions/ice-flake-machine/",
+  "title": "Ice flake machine",
+  "to": "https://fers.com.ng/cold-storage.php",
+  "status": 301,
+  "group": "FERS"
+ },
+ {
+  "from": "/supermarket-solutions/refrigeration-solutions/ice-cube-machine/",
+  "title": "Ice cube machine",
+  "to": "https://fers.com.ng/products/ice-cube-machine-q130",
+  "status": 301,
+  "group": "FERS"
+ },
+ {
+  "from": "/supermarket-solutions/refrigeration-solutions/cake-display-units/",
+  "title": "Cake display units",
+  "to": "https://fers.com.ng/products/refrigerated-cake-display",
+  "status": 301,
+  "group": "FERS"
+ },
+ {
+  "from": "/supermarket-solutions/refrigeration-solutions/single-door-freezer/",
+  "title": "Single door freezer",
+  "to": "https://fers.com.ng/cold-storage.php",
+  "status": 301,
+  "group": "FERS"
+ },
+ {
+  "from": "/supermarket-solutions/refrigeration-solutions/ice-cream-scoop-freezers/",
+  "title": "Ice cream scoop freezers",
+  "to": "https://fers.com.ng/products/eutectic-freezer-glass-top",
+  "status": 301,
+  "group": "FERS"
+ },
+ {
+  "from": "/supermarket-solutions/refrigeration-solutions/meat-display-chiller/",
+  "title": "Meat Display Chiller",
+  "to": "https://fers.com.ng/products/meat-chiller-1-8m-curved-glass",
+  "status": 301,
+  "group": "FERS"
+ },
+ {
+  "from": "/refrigeration/",
+  "title": "Refrigeration",
+  "to": "https://fers.com.ng/cold-storage.php",
+  "status": 301,
+  "group": "FERS"
+ },
+ {
+  "from": "/cold-display/",
+  "title": "COLD DISPLAY",
+  "to": "https://fers.com.ng/products/single-door-display-chiller",
+  "status": 301,
+  "group": "FERS"
+ },
+ {
+  "from": "/hot-display/",
+  "title": "HOT DISPLAY",
+  "to": "https://fers.com.ng/products/bain-marie-4-gn",
+  "status": 301,
+  "group": "FERS"
+ },
+ {
+  "from": "/display-equipment/",
+  "title": "Display Equipment",
+  "to": "https://fers.com.ng/supermarket-solutions.php",
+  "status": 301,
+  "group": "FERS"
+ },
+ {
+  "from": "/kitchen-equipment/",
+  "title": "kitchen-equipment",
+  "to": "https://fers.com.ng/kitchen-solutions.php",
+  "status": 301,
+  "group": "FERS"
+ },
+ {
+  "from": "/kitchen-equipment/combi-ovens/",
+  "title": "COMBI OVENS",
+  "to": "https://fers.com.ng/products/electric-combi-oven",
+  "status": 301,
+  "group": "FERS"
+ },
+ {
+  "from": "/kitchen-equipment/stainless-steel-range/",
+  "title": "Stainless Steel Range",
+  "to": "https://fers.com.ng/products/6-burner-gas-range-with-oven",
+  "status": 301,
+  "group": "FERS"
+ },
+ {
+  "from": "/kitchen-equipment/cooking-ranges/",
+  "title": "COOKING RANGES",
+  "to": "https://fers.com.ng/products/4-burner-gas-range-with-oven",
+  "status": 301,
+  "group": "FERS"
+ },
+ {
+  "from": "/kitchen-equipment/cleaning/",
+  "title": "CLEANING",
+  "to": "https://fers.com.ng/kitchen-solutions.php",
+  "status": 301,
+  "group": "FERS"
+ },
+ {
+  "from": "/kitchen-equipment/food-preparation/",
+  "title": "Food Preparation",
+  "to": "https://fers.com.ng/products/three-door-saladette",
+  "status": 301,
+  "group": "FERS"
+ },
+ {
+  "from": "/kitchen-equipment/bakery-grill/",
+  "title": "Bakery Grill",
+  "to": "https://fers.com.ng/products/ribbed-contact-grill",
+  "status": 301,
+  "group": "FERS"
+ },
+ {
+  "from": "/blenders/",
+  "title": "Blenders",
+  "to": "https://fers.com.ng/products/torq-2-commercial-blender",
+  "status": 301,
+  "group": "FERS"
+ },
+ {
+  "from": "/butchery-equipment/",
+  "title": "butchery-equipment",
+  "to": "https://fers.com.ng/products/",
+  "status": 301,
+  "group": "FERS"
+ },
+ {
+  "from": "/cutting-grinding/",
+  "title": "Cutting & Grinding",
+  "to": "https://fers.com.ng/products/",
+  "status": 301,
+  "group": "FERS"
+ },
+ {
+  "from": "/weighing-machines/",
+  "title": "Weighing Machines",
+  "to": "https://fers.com.ng/products/",
+  "status": 301,
+  "group": "FERS"
+ },
+ {
+  "from": "/wrapping-machines/",
+  "title": "Wrapping Machines",
+  "to": "https://fers.com.ng/products/",
+  "status": 301,
+  "group": "FERS"
+ },
+ {
+  "from": "/sterilizers/",
+  "title": "Sterilizers",
+  "to": "https://fers.com.ng/products/",
+  "status": 301,
+  "group": "FERS"
+ },
+ {
+  "from": "/knives/",
+  "title": "Knives",
+  "to": "https://fers.com.ng/products/",
+  "status": 301,
+  "group": "FERS"
+ },
+ {
+  "from": "/accessories-bu/",
+  "title": "Accessories-Bu",
+  "to": "https://fers.com.ng/products/",
+  "status": 301,
+  "group": "FERS"
+ },
+ {
+  "from": "/bakery-equipment/",
+  "title": "Bakery-equipment",
+  "to": "https://fers.com.ng/bakery-solutions.php",
+  "status": 301,
+  "group": "FERS"
+ },
+ {
+  "from": "/baking/",
+  "title": "Baking",
+  "to": "https://fers.com.ng/products/bartech-turbo-maxida-rotary-oven",
+  "status": 301,
+  "group": "FERS"
+ },
+ {
+  "from": "/dough-preparation/",
+  "title": "Dough Preparation",
+  "to": "https://fers.com.ng/products/bartech-spiral-mixer-120kg",
+  "status": 301,
+  "group": "FERS"
+ },
+ {
+  "from": "/dough-handling/",
+  "title": "Dough Handling",
+  "to": "https://fers.com.ng/products/bartech-hydraulic-dough-divider",
+  "status": 301,
+  "group": "FERS"
+ },
+ {
+  "from": "/accessories/",
+  "title": "Accessories",
+  "to": "https://fers.com.ng/bakery-solutions.php",
+  "status": 301,
+  "group": "FERS"
+ },
+ {
+  "from": "/packaging/",
+  "title": "Packaging",
+  "to": "https://fers.com.ng/bakery-solutions.php",
+  "status": 301,
+  "group": "FERS"
+ },
+ {
+  "from": "/ice-cream-equipment/",
+  "title": "Ice-cream equipment",
+  "to": "https://fers.com.ng/products/icetro-soft-serve-machine",
+  "status": 301,
+  "group": "FERS"
+ },
+ {
+  "from": "/soft-serve/",
+  "title": "Soft Serve",
+  "to": "https://fers.com.ng/products/icetro-soft-serve-machine",
+  "status": 301,
+  "group": "FERS"
+ },
+ {
+  "from": "/batch-machines/",
+  "title": "Batch Machines",
+  "to": "https://fers.com.ng/products/snowy-12m-ice-cream-batch-freezer",
+  "status": 301,
+  "group": "FERS"
+ },
+ {
+  "from": "/checklist-of-a-small-bakery-oven-mixer-proofer-slicer/",
+  "title": "Checklist of a Small Bakery",
+  "to": "https://fers.com.ng/blog/post.php?slug=bakery-equipment-nigeria-setup-types-costs-and-suppliers",
+  "status": 301,
+  "group": "FERS"
+ },
+ {
+  "from": "/tag/bakery-checklist/",
+  "title": "Bakery Checklist Archives",
+  "to": "https://fers.com.ng/blog/post.php?slug=bakery-equipment-nigeria-setup-types-costs-and-suppliers",
+  "status": 301,
+  "group": "FERS"
+ },
+ {
+  "from": "/tag/bread-slicer/",
+  "title": "Bread Slicer Archives",
+  "to": "https://fers.com.ng/bakery-solutions.php",
+  "status": 301,
+  "group": "FERS"
+ },
+ {
+  "from": "/tag/dough-mixer/",
+  "title": "Dough mixer Archives",
+  "to": "https://fers.com.ng/products/bartech-spiral-mixer-120kg",
+  "status": 301,
+  "group": "FERS"
+ },
+ {
+  "from": "/tag/oven/",
+  "title": "Oven Archives",
+  "to": "https://fers.com.ng/products/bartech-turbo-maxida-rotary-oven",
+  "status": 301,
+  "group": "FERS"
+ },
+ {
+  "from": "/tag/proofer/",
+  "title": "Proofer Archives",
+  "to": "https://fers.com.ng/bakery-solutions.php",
+  "status": 301,
+  "group": "FERS"
+ },
+ {
+  "from": "/warehouse/",
+  "title": "Warehouse equipment's",
+  "to": "https://epsnigeria.com.ng/",
+  "status": 301,
+  "group": "EPS"
+ },
+ {
+  "from": "/warehouse/selective-pallet-racking/",
+  "title": "Selective Pallet Racking",
+  "to": "https://epsnigeria.com.ng/products.html#racking",
+  "status": 301,
+  "group": "EPS"
+ },
+ {
+  "from": "/warehouse/double-deep-pallet-racking/",
+  "title": "Double Deep Pallet Racking",
+  "to": "https://epsnigeria.com.ng/products.html#racking",
+  "status": 301,
+  "group": "EPS"
+ },
+ {
+  "from": "/warehouse/vna-pallet-racking/",
+  "title": "VNA Pallet Racking",
+  "to": "https://epsnigeria.com.ng/products.html#racking",
+  "status": 301,
+  "group": "EPS"
+ },
+ {
+  "from": "/warehouse/push-back-racks/",
+  "title": "Push Back Racks",
+  "to": "https://epsnigeria.com.ng/products.html#high-density",
+  "status": 301,
+  "group": "EPS"
+ },
+ {
+  "from": "/warehouse/pallet-case-flow-rack-systems/",
+  "title": "Pallet / Case Flow Rack Systems",
+  "to": "https://epsnigeria.com.ng/products.html#high-density",
+  "status": 301,
+  "group": "EPS"
+ },
+ {
+  "from": "/warehouse/drive-in-racking/",
+  "title": "Drive-in Racking",
+  "to": "https://epsnigeria.com.ng/products.html#high-density",
+  "status": 301,
+  "group": "EPS"
+ },
+ {
+  "from": "/orbiter-shuttle-racking/",
+  "title": "Orbiter Shuttle Racking",
+  "to": "https://epsnigeria.com.ng/products.html#high-density",
+  "status": 301,
+  "group": "EPS"
+ },
+ {
+  "from": "/warehouse/cantilever-racking/",
+  "title": "Cantilever Racking",
+  "to": "https://epsnigeria.com.ng/products.html#cantilever",
+  "status": 301,
+  "group": "EPS"
+ },
+ {
+  "from": "/warehouse/rivet-bolted-shelving-system/",
+  "title": "Rivet/Bolted Shelving System",
+  "to": "https://epsnigeria.com.ng/products.html#shelving",
+  "status": 301,
+  "group": "EPS"
+ },
+ {
+  "from": "/longspan-shelving-system/",
+  "title": "Shelving systems",
+  "to": "https://epsnigeria.com.ng/products.html#shelving",
+  "status": 301,
+  "group": "EPS"
+ },
+ {
+  "from": "/warehouse/logimat/",
+  "title": "Logimat",
+  "to": "https://epsnigeria.com.ng/products.html#shelving",
+  "status": 301,
+  "group": "EPS"
+ },
+ {
+  "from": "/warehouse/staff-lockers/",
+  "title": "Staff Lockers",
+  "to": "https://epsnigeria.com.ng/products.html#shelving",
+  "status": 301,
+  "group": "EPS"
+ },
+ {
+  "from": "/warehouse/plastic-bins/",
+  "title": "Plastic Bins",
+  "to": "https://epsnigeria.com.ng/products.html#shelving",
+  "status": 301,
+  "group": "EPS"
+ },
+ {
+  "from": "/warehouse/multi-tier-systems/",
+  "title": "MULTI-TIER SYSTEMS",
+  "to": "https://epsnigeria.com.ng/products.html#mezzanine",
+  "status": 301,
+  "group": "EPS"
+ },
+ {
+  "from": "/multi-tier/",
+  "title": "Multi Tier systems",
+  "to": "https://epsnigeria.com.ng/products.html#mezzanine",
+  "status": 301,
+  "group": "EPS"
+ },
+ {
+  "from": "/counterbalance-forklift/",
+  "title": "Counterbalance Forklift",
+  "to": "https://epsnigeria.com.ng/products.html",
+  "status": 301,
+  "group": "EPS (no MHE page yet)"
+ },
+ {
+  "from": "/reach-truck/",
+  "title": "Reach Truck",
+  "to": "https://epsnigeria.com.ng/products.html",
+  "status": 301,
+  "group": "EPS (no MHE page yet)"
+ },
+ {
+  "from": "/vna-forklift-truck/",
+  "title": "VNA Forklift Truck",
+  "to": "https://epsnigeria.com.ng/products.html",
+  "status": 301,
+  "group": "EPS (no MHE page yet)"
+ },
+ {
+  "from": "/stackers/",
+  "title": "Stackers",
+  "to": "https://epsnigeria.com.ng/products.html",
+  "status": 301,
+  "group": "EPS (no MHE page yet)"
+ },
+ {
+  "from": "/hand-pallet-trucks/",
+  "title": "Hand Pallet Trucks",
+  "to": "https://epsnigeria.com.ng/products.html",
+  "status": 301,
+  "group": "EPS (no MHE page yet)"
+ },
+ {
+  "from": "/double-deep-telescopic-truck/",
+  "title": "Material Handling Equipment's",
+  "to": "https://epsnigeria.com.ng/products.html",
+  "status": 301,
+  "group": "EPS (no MHE page yet)"
+ },
+ {
+  "from": "/warehouse/projects/",
+  "title": "Projects",
+  "to": "https://epsnigeria.com.ng/projects.html",
+  "status": 301,
+  "group": "EPS"
+ },
+ {
+  "from": "/selective-pallet-racking/",
+  "title": "SELECTIVE PALLET RACKING (project)",
+  "to": "https://epsnigeria.com.ng/projects.html",
+  "status": 301,
+  "group": "EPS"
+ },
+ {
+  "from": "/double-deep-pallet-rackin/",
+  "title": "DOUBLE DEEP PALLET RACKING (project)",
+  "to": "https://epsnigeria.com.ng/projects.html",
+  "status": 301,
+  "group": "EPS"
+ },
+ {
+  "from": "/drive-in-racking/",
+  "title": "DRIVE-IN RACKING (project)",
+  "to": "https://epsnigeria.com.ng/projects.html",
+  "status": 301,
+  "group": "EPS"
+ },
+ {
+  "from": "/orbiter-shuttle-racking-2/",
+  "title": "ORBITER/SHUTTLE RACKING (project)",
+  "to": "https://epsnigeria.com.ng/projects.html",
+  "status": 301,
+  "group": "EPS"
+ },
+ {
+  "from": "/push-back-racks/",
+  "title": "PUSH BACK RACKS (project)",
+  "to": "https://epsnigeria.com.ng/projects.html",
+  "status": 301,
+  "group": "EPS"
+ },
+ {
+  "from": "/warehouse/testimonials/",
+  "title": "TESTIMONIALS",
+  "to": "https://epsnigeria.com.ng/clients.html",
+  "status": 301,
+  "group": "EPS"
+ },
+ {
+  "from": "/warehouse/services/",
+  "title": "services",
+  "to": "https://epsnigeria.com.ng/services.html",
+  "status": 301,
+  "group": "EPS"
+ },
+ {
+  "from": "/how-we-work-ware/",
+  "title": "How We Work-Ware",
+  "to": "https://epsnigeria.com.ng/about.html",
+  "status": 301,
+  "group": "EPS"
+ },
+ {
+  "from": "/ware-about/",
+  "title": "Ware-About",
+  "to": "https://epsnigeria.com.ng/about.html",
+  "status": 301,
+  "group": "EPS"
+ },
+ {
+  "from": "/why-us/",
+  "title": "Why Us",
+  "to": "https://epsnigeria.com.ng/about.html",
+  "status": 301,
+  "group": "EPS"
+ },
+ {
+  "from": "/foodpack/",
+  "title": "FoodPack",
+  "to": "https://foodpacksolutions.com.ng/",
+  "status": 301,
+  "group": "Foodpack"
+ },
+ {
+  "from": "/foodpack/ice-creams/",
+  "title": "ICE CREAMS",
+  "to": "https://foodpacksolutions.com.ng/products.php?category=ice-cream-cups",
+  "status": 301,
+  "group": "Foodpack"
+ },
+ {
+  "from": "/foodpack/cold-beverages/",
+  "title": "COLD BEVERAGES",
+  "to": "https://foodpacksolutions.com.ng/products.php?category=coffee-cups",
+  "status": 301,
+  "group": "Foodpack"
+ },
+ {
+  "from": "/foodpack/hot-beverages/",
+  "title": "HOT BEVERAGES",
+  "to": "https://foodpacksolutions.com.ng/products.php?category=coffee-cups",
+  "status": 301,
+  "group": "Foodpack"
+ },
+ {
+  "from": "/foodpack/fast-food-paper-packs/",
+  "title": "FAST FOOD PAPER PACKS",
+  "to": "https://foodpacksolutions.com.ng/products.php?category=meal-boxes",
+  "status": 301,
+  "group": "Foodpack"
+ },
+ {
+  "from": "/foodpack/food-sampling/",
+  "title": "FOOD SAMPLING",
+  "to": "https://foodpacksolutions.com.ng/products.php",
+  "status": 301,
+  "group": "Foodpack"
+ },
+ {
+  "from": "/foodpack/lids-accessories/",
+  "title": "LIDS & ACCESSORIES",
+  "to": "https://foodpacksolutions.com.ng/products.php",
+  "status": 301,
+  "group": "Foodpack"
+ },
+ {
+  "from": "/foodpack/solution/",
+  "title": "Solution",
+  "to": "https://foodpacksolutions.com.ng/customize.php",
+  "status": 301,
+  "group": "Foodpack"
+ },
+ {
+  "from": "/foodpack/testimonials/",
+  "title": "Testimonials",
+  "to": "https://foodpacksolutions.com.ng/about.php",
+  "status": 301,
+  "group": "Foodpack"
+ },
+ {
+  "from": "/foodpack/ecs-food-pack-aboutus/",
+  "title": "(500 error on live site)",
+  "to": "https://foodpacksolutions.com.ng/about.php",
+  "status": 301,
+  "group": "Foodpack"
+ },
+ {
+  "from": "/promo/",
+  "title": "promo",
+  "to": "https://creativebrandingsolutions.ng/",
+  "status": 301,
+  "group": "CBS"
+ },
+ {
+  "from": "/promo/end-user-promotions/",
+  "title": "End User Promotions",
+  "to": "https://creativebrandingsolutions.ng/services.html",
+  "status": 301,
+  "group": "CBS"
+ },
+ {
+  "from": "/promo/retail-promotions/",
+  "title": "Retail Promotions",
+  "to": "https://creativebrandingsolutions.ng/services.html",
+  "status": 301,
+  "group": "CBS"
+ },
+ {
+  "from": "/promo/institutional-promotions/",
+  "title": "Institutional Promotions",
+  "to": "https://creativebrandingsolutions.ng/services.html",
+  "status": 301,
+  "group": "CBS"
+ },
+ {
+  "from": "/end-user-products/",
+  "title": "End User Products",
+  "to": "https://creativebrandingsolutions.ng/services.html",
+  "status": 301,
+  "group": "CBS"
+ },
+ {
+  "from": "/retail-products/",
+  "title": "Retail Products",
+  "to": "https://creativebrandingsolutions.ng/services.html",
+  "status": 301,
+  "group": "CBS"
+ },
+ {
+  "from": "/institutional-products/",
+  "title": "Institutional Products",
+  "to": "https://creativebrandingsolutions.ng/services.html",
+  "status": 301,
+  "group": "CBS"
+ },
+ {
+  "from": "/promo/testimonals/",
+  "title": "Testimonals",
+  "to": "https://creativebrandingsolutions.ng/portfolio.html",
+  "status": 301,
+  "group": "CBS"
+ },
+ {
+  "from": "/category/blogs/",
+  "title": "blogs Archives",
+  "to": "/faq/",
+  "status": 301,
+  "group": "ECS"
+ },
+ {
+  "from": "/author/admin/",
+  "title": "admin, Author at",
+  "to": "/",
+  "status": 301,
+  "group": "ECS"
+ },
+ {
+  "from": "/sample-page/",
+  "title": "Sample Page",
+  "to": "",
+  "status": 410,
+  "group": "Junk"
+ },
+ {
+  "from": "/elementor-9716/",
+  "title": "Elementor #9716",
+  "to": "",
+  "status": 410,
+  "group": "Junk"
+ },
+ {
+  "from": "/elementor-9774/",
+  "title": "(untitled)",
+  "to": "",
+  "status": 410,
+  "group": "Junk"
+ },
+ {
+  "from": "/combating-discrimination-against-most-international-students/",
+  "title": "Theme demo post",
+  "to": "",
+  "status": 410,
+  "group": "Junk"
+ },
+ {
+  "from": "/combating-discrimination-against-most-international-students-2/",
+  "title": "Theme demo post",
+  "to": "",
+  "status": 410,
+  "group": "Junk"
+ },
+ {
+  "from": "/combating-discrimination-against-most-international-students-3/",
+  "title": "Theme demo post",
+  "to": "",
+  "status": 410,
+  "group": "Junk"
+ },
+ {
+  "from": "/elementor-hf/food-pack/",
+  "title": "Elementor template",
+  "to": "",
+  "status": 410,
+  "group": "Junk"
+ },
+ {
+  "from": "/elementor-hf/warehouse-footer/",
+  "title": "Elementor template",
+  "to": "",
+  "status": 410,
+  "group": "Junk"
+ },
+ {
+  "from": "/elementor-hf/footer-ecs/",
+  "title": "Elementor template",
+  "to": "",
+  "status": 410,
+  "group": "Junk"
+ },
+ {
+  "from": "/elementor-hf/contact/",
+  "title": "Elementor template",
+  "to": "",
+  "status": 410,
+  "group": "Junk"
+ },
+ {
+  "from": "/elementor-hf/promo-footer/",
+  "title": "Elementor template",
+  "to": "",
+  "status": 410,
+  "group": "Junk"
+ },
+ {
+  "from": "/elementor-hf/header-ecs-warehouse/",
+  "title": "Elementor template",
+  "to": "",
+  "status": 410,
+  "group": "Junk"
+ },
+ {
+  "from": "/elementor-hf/food-header/",
+  "title": "Elementor template",
+  "to": "",
+  "status": 410,
+  "group": "Junk"
+ },
+ {
+  "from": "/elementor-hf/header-ecs-reatail/",
+  "title": "Elementor template",
+  "to": "",
+  "status": 410,
+  "group": "Junk"
+ },
+ {
+  "from": "/elementor-hf/3850/",
+  "title": "Elementor template",
+  "to": "",
+  "status": 410,
+  "group": "Junk"
+ },
+ {
+  "from": "/elementor-hf/home-footer/",
+  "title": "Elementor template",
+  "to": "",
+  "status": 410,
+  "group": "Junk"
+ },
+ {
+  "from": "/elementor-hf/promo-header/",
+  "title": "Elementor template",
+  "to": "",
+  "status": 410,
+  "group": "Junk"
+ }
+]

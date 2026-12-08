@@ -1,40 +1,40 @@
-# ecs.com.ng rebuild
+# ecs.com.ng
 
-Static rebuild of the ECS Group main website (Emel Corporate Solutions Limited) by Analaize Limited, per the December 2026 proposal. Same domain; no WordPress, no database, no plugins.
+The ECS Group main website (Emel Corporate Solutions Limited), rebuilt by Analaize Limited. Next.js, React, TypeScript and Tailwind CSS, exported as static HTML. No database, no CMS, no plugins.
 
-## What is here
+## Stack
+
+| Layer | Choice |
+| --- | --- |
+| Framework | Next.js 16 (App Router), `output: "export"` |
+| UI | React 19, TypeScript (strict), Tailwind CSS 4 |
+| Type | Inter (self-hosted via Fontsource, no Google request) |
+| Hosting | Netlify preview (`netlify.toml`); `out/` also uploads to cPanel as plain files |
+
+## Work on it
+
+```sh
+npm install
+npm run dev        # http://localhost:3000
+npm run build      # writes the static site to out/
+```
+
+## Where things live
 
 | Path | What it is |
 | --- | --- |
-| `site/` | The built website. Upload the contents of this folder to `public_html` on cPanel. |
-| `build/` | The generator. Page copy and business data live in `build/content.py`; the 149-URL redirect map lives in `build/redirects.py`. |
-| `docs/redirect-map.csv` | Sign-off sheet for ECS: every URL from the 8 Dec 2026 crawl, its destination and status code. |
-
-Rebuild after any copy change:
-
-```sh
-./build/build.sh .
-```
-
-Requires Python 3 only.
-
-## Pages (20 indexable)
-
-Home, About, Leadership, Businesses (hub + FERS, EPS Nigeria, Foodpack Solutions, Creative Branding Solutions), Industries (hub + supermarkets and retail, bakeries and QSRs, warehouses and manufacturing, FMCG brands), Projects, Certifications and partners, CSR and foundation, FAQ, Contact, Privacy Policy, Terms. Plus 404 and 410 pages.
-
-## SEO, AEO and GEO built in
-
-- One H1 per page, unique titles and descriptions, canonical tags, Open Graph tags.
-- JSON-LD on every page: ECS Group `Organization` with the four businesses as `subOrganization` (former names as `alternateName`), `WebPage`, `BreadcrumbList`; `FAQPage` on home and FAQ; each business page declares its `parentOrganization`.
-- `llms.txt` and `llms-full.txt`; `robots.txt` that allows search and AI crawlers; `sitemap.xml`.
-- `.htaccess`: HTTPS + bare domain, 129 page-level 301s, 17 x 410 Gone for junk pages, old WordPress sitemaps 301 to the new one, gzip, caching and security headers.
-- Former names (ECS Retail, ECS Warehousing, ECS Foodpack, ECS Promo) appear on the site so old-name searches land on the new brands.
+| `src/lib/content.ts` | All copy and data: businesses, industries, FAQ, testimonials, contacts. Edit here first. |
+| `src/lib/seo.ts` | Page metadata and JSON-LD (Organization with four subOrganizations, WebPage, BreadcrumbList, FAQPage). |
+| `src/app/` | One folder per page. Business and industry pages are generated from `content.ts`. |
+| `src/components/` | Header, footer, page header, image, CTA, FAQ and small UI parts. |
+| `public/assets/img/` | WebP images. Missing ones render as a neutral placeholder until supplied. Alt text: `data/alt-text.json`. |
+| `data/redirects.json` | Every URL from the 8 Dec 2026 crawl (149) and its destination. `npm run build` turns it into `_redirects` (Netlify) and `.htaccess` (Apache). |
+| `docs/redirect-map.csv` | The same map as a sign-off sheet for ECS. |
 
 ## Before launch
 
-1. **Images**: add WebP files to `images/` (not `site/`, which the build wipes); alt text goes in `images/alt-text.json`. 10 of 24 are in; using the names in the image prompt doc. Pages show tinted blocks until then.
-2. **Logo**: copy the official logo to `site/assets/logo.png` (schema points to it); the header uses an SVG wordmark.
-3. **ECS to confirm**: registered address (old site says 1, Cowbell Way; FERS, EPS and Foodpack say 1 Limca Way), CBS phone number, leadership names and bios, current certificates, LinkedIn page.
-4. **Analytics**: add the GA4 tag once ECS provides the property ID.
-5. **Redirects**: ECS signs off `docs/redirect-map.csv`; after deploy, test every row returns one hop to the right destination.
-6. **Verticals**: add "Part of ECS Group" footer links and `parentOrganization` pointing to `https://ecs.com.ng/#org` on all four vertical sites.
+1. Images still needed: Foodpack card and header, four industry images, two project images, leadership, certifications, CSR and contact headers (see the image prompt doc). Use real ECS photos where the doc says so.
+2. ECS to confirm: registered address (old site says 1, Cowbell Way; FERS, EPS and Foodpack say 1 Limca Way), CBS phone number, leadership names and bios, current certificates, LinkedIn page.
+3. Add the GA4 tag once ECS provides the property ID.
+4. ECS signs off `docs/redirect-map.csv`; after go-live, test every row returns one hop to its destination.
+5. Add "Part of ECS Group" footer links and `parentOrganization` → `https://ecs.com.ng/#org` on all four vertical sites.
