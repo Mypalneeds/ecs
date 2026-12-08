@@ -6,6 +6,7 @@ import { CtaBand, FaqList } from "@/components/Blocks";
 import { Arrow, External, JsonLd, SectionHead, btn } from "@/components/ui";
 import { BUSINESSES, FAQ, INDUSTRIES, TESTIMONIALS, byKey } from "@/lib/content";
 import { DETAIL, GROUP_FIGURES, JOURNEY, LOCATIONS } from "@/lib/group";
+import { BIZ_LOGO, CLIENT_LOGOS, PARTNER_LOGOS, WORK } from "@/lib/assets";
 import { faqLd, graph, pageMeta } from "@/lib/seo";
 
 const TITLE = "ECS Group | Retail, Warehouse, Packaging and Branding Solutions in Nigeria";
@@ -34,13 +35,6 @@ const ALL_SLIDES: Slide[] = [
     secondary: { label: `Visit ${b.domain}`, href: b.url },
     accent: b.accent,
   })),
-];
-
-// Brands named as clients on the ECS, FERS and EPS Nigeria websites.
-const CLIENTS = [
-  "Nestlé", "Dangote", "Nigerian Breweries", "Julius Berger", "Kellogg's", "KFC", "Cold Stone Creamery", "Unilever", "Diageo",
-  "Cummins West Africa", "CFAO Group", "Promasidor", "GTBank", "Access Bank", "BIC", "May & Baker", "Emzor", "DAG Industries",
-  "NAFDAC", "Kilimanjaro", "Jendol", "Justrite", "Hartleys", "Market Square",
 ];
 
 const STANDARDS = [
@@ -82,6 +76,12 @@ export default function Home() {
                   className="[&_img]:transition-transform [&_img]:duration-700 group-hover:[&_img]:scale-105"
                 />
                 <span className="absolute top-3 left-3 rounded-full bg-white/95 px-2.5 py-1 text-xs font-medium text-ink">formerly {b.former}</span>
+                {BIZ_LOGO[b.key] && (
+                  <span className="absolute -bottom-6 right-4 z-10 grid h-14 w-14 place-items-center rounded-full border-4 border-white shadow-md" style={{ background: BIZ_LOGO[b.key]!.onDark ? b.accent : "#fff" }}>
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={BIZ_LOGO[b.key]!.src} alt={`${b.name} logo`} width={48} height={48} className="h-10 w-10 object-contain" loading="lazy" />
+                  </span>
+                )}
               </div>
               <div className="flex flex-1 flex-col border-t-[3px] p-5" style={{ borderColor: b.accent }}>
                 <span className="text-lg font-semibold text-ink">{b.name}</span>
@@ -207,6 +207,40 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Work mosaic */}
+      <section className="relative isolate overflow-hidden bg-navy-950 py-24 text-white sm:py-28">
+        <div className="grid-bg absolute inset-0 -z-10" />
+        <div className="container-x">
+          <div className="mb-12 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+            <div className="max-w-2xl">
+              <p className="eyebrow text-white/55">Inside our work</p>
+              <h2 className="mt-4 text-[32px] leading-[1.1] font-semibold text-white sm:text-[44px]">Built, installed and serviced by our own teams</h2>
+            </div>
+            <Link href="/projects/" className={btn.ghostLight}>
+              See projects <Arrow />
+            </Link>
+          </div>
+          <div className="grid auto-rows-[220px] gap-4 sm:grid-cols-2 md:auto-rows-[240px] md:grid-cols-4">
+            {WORK.map((w) => {
+              const b = byKey(w.business);
+              return (
+                <Link key={w.image} href={`/businesses/${b.key}/`} className={`group relative overflow-hidden rounded-2xl ${w.span}`}>
+                  <Img name={w.image} alt={w.caption} ratio="" sizes="(max-width: 768px) 100vw, 50vw" className="!absolute inset-0 [&_img]:transition-transform [&_img]:duration-700 group-hover:[&_img]:scale-105" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-navy-950/85 via-transparent to-transparent" />
+                  <div className="absolute inset-x-0 bottom-0 p-5">
+                    <p className="flex items-center gap-2 text-xs font-medium text-white/70">
+                      <span className="h-1.5 w-1.5 rounded-full" style={{ background: b.accent }} />
+                      {b.name}
+                    </p>
+                    <p className="mt-1 text-lg font-semibold text-white">{w.caption}</p>
+                  </div>
+                </Link>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
       {/* Industries */}
       <section className="section border-y border-line bg-paper">
         <div className="container-x">
@@ -243,17 +277,17 @@ export default function Home() {
       </section>
 
       {/* Clients */}
-      <section aria-labelledby="clients" className="overflow-hidden pt-24">
-        <div className="container-x">
-          <h2 id="clients" className="text-center eyebrow text-muted">
-            Trusted by Nigerian and international brands
-          </h2>
+      <section aria-labelledby="clients" className="overflow-hidden border-b border-line pt-24 pb-4">
+        <div className="container-x text-center">
+          <h2 id="clients" className="eyebrow text-muted">Trusted by Nigerian and international brands</h2>
+          <p className="mx-auto mt-3 max-w-xl text-[15px] text-muted">A selection of clients served by ECS Group businesses.</p>
         </div>
-        <div className="relative mt-10 [mask-image:linear-gradient(90deg,transparent,#000_10%,#000_90%,transparent)]">
+        <div className="relative mt-10 [mask-image:linear-gradient(90deg,transparent,#000_8%,#000_92%,transparent)]">
           <ul className="marquee gap-4">
-            {[...CLIENTS, ...CLIENTS].map((c, k) => (
-              <li key={k} aria-hidden={k >= CLIENTS.length} className="shrink-0 rounded-full border border-line px-6 py-3 text-[17px] font-semibold whitespace-nowrap text-ink/70">
-                {c}
+            {[...CLIENT_LOGOS, ...CLIENT_LOGOS].map((c, k) => (
+              <li key={k} aria-hidden={k >= CLIENT_LOGOS.length} className="grid h-24 w-44 shrink-0 place-items-center rounded-xl border border-line bg-white p-3">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={c.src} alt={k >= CLIENT_LOGOS.length ? "" : c.name} width={500} height={281} loading="lazy" className="max-h-full w-auto object-contain" />
               </li>
             ))}
           </ul>
@@ -315,6 +349,17 @@ export default function Home() {
                 </div>
               );
             })}
+          </div>
+          <div className="lg:col-span-12">
+            <p className="text-sm font-medium text-muted">Authorised distributor and exclusive partner brands</p>
+            <ul className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-5">
+              {PARTNER_LOGOS.map((p) => (
+                <li key={p.name} className="grid h-20 place-items-center rounded-xl border border-line bg-white p-4" title={`${p.name}, via ${byKey(p.business).name}`}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={p.src} alt={p.name} loading="lazy" className="max-h-12 w-auto object-contain" />
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </section>

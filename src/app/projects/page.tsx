@@ -4,6 +4,7 @@ import { CtaBand } from "@/components/Blocks";
 import { JsonLd } from "@/components/ui";
 import { TESTIMONIALS, byKey, type BusinessKey } from "@/lib/content";
 import { graph, pageMeta } from "@/lib/seo";
+import { CASES, CLIENT_LOGOS } from "@/lib/assets";
 
 const T = "Projects and Clients | ECS Group Nigeria";
 const D = "Supermarket fit-outs, warehouse racking projects, packaging and promotions delivered by ECS Group businesses for clients across Nigeria and West Africa.";
@@ -23,8 +24,43 @@ export default function Projects() {
       <PageHeader
         crumbs={[["Projects", "/projects/"]]}
         title="Projects and clients"
+        image="work-mezzanine"
+        imageAlt="Mezzanine and multi-tier racking installed by EPS Nigeria"
         lead="ECS Group businesses have furnished over fifty retail stores and eateries, completed more than 500 warehouse projects in all 36 states, and supplied packaging and promotions to leading FMCG brands."
       />
+      <section className="section border-b border-line bg-paper">
+        <div className="container-x">
+          <h2 className="text-[28px] leading-[1.15] font-semibold sm:text-[36px]">Featured installations</h2>
+          <div className="mt-10 grid gap-5 md:grid-cols-3">
+            {CASES.map((c) => {
+              const b = byKey(c.business);
+              return (
+                <article key={c.image} className="overflow-hidden rounded-2xl border border-line bg-white">
+                  <Img name={c.image} alt={`${c.client}: ${c.work}`} ratio="aspect-[16/9]" sizes="(max-width: 768px) 100vw, 33vw" />
+                  <div className="p-6">
+                    <p className="flex items-center gap-2 text-sm text-muted">
+                      <span className="h-2 w-2 rounded-full" style={{ background: b.accent }} />
+                      {b.name} · {c.place}
+                    </p>
+                    <h3 className="mt-2 text-xl font-semibold">{c.client}</h3>
+                    <p className="mt-2 leading-relaxed">{c.work}</p>
+                    <p className="mt-4 text-sm text-muted">{c.date}</p>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+          <h2 className="mt-20 text-xl font-semibold">Clients of EPS Nigeria include</h2>
+          <ul className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-6">
+            {CLIENT_LOGOS.map((c) => (
+              <li key={c.name} className="grid h-24 place-items-center rounded-xl border border-line bg-white p-3">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={c.src} alt={c.name} width={500} height={281} loading="lazy" className="max-h-full w-auto object-contain" />
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
       <section className="section">
         <div className="container-x space-y-16">
           {GROUPS.map((g) => {

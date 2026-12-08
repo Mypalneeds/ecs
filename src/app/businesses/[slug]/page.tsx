@@ -6,6 +6,8 @@ import { Arrow, External, JsonLd, btn } from "@/components/ui";
 import { BUSINESSES, INDUSTRIES, SITE } from "@/lib/content";
 import { faqLd, graph, pageMeta } from "@/lib/seo";
 import { DETAIL } from "@/lib/group";
+import { BIZ_LOGO, GALLERY, PARTNER_LOGOS } from "@/lib/assets";
+import Img from "@/components/Img";
 import ALT from "@data/alt-text.json";
 
 export const dynamicParams = false;
@@ -51,7 +53,14 @@ export default async function BusinessPage({ params }: { params: Promise<{ slug:
         crumbs={[["Businesses", "/businesses/"], [b.name, path]]}
         kicker={
           <span className="flex items-center gap-2">
-            <span className="h-2 w-2 rounded-full" style={{ background: b.accent }} />
+            {BIZ_LOGO[b.key] ? (
+              <span className="grid h-9 w-9 place-items-center rounded-full" style={{ background: BIZ_LOGO[b.key]!.onDark ? b.accent : "transparent" }}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={BIZ_LOGO[b.key]!.src} alt={`${b.name} logo`} width={36} height={36} className="h-8 w-8 object-contain" />
+              </span>
+            ) : (
+              <span className="h-2 w-2 rounded-full" style={{ background: b.accent }} />
+            )}
             Part of ECS Group · formerly {b.former}
           </span>
         }
@@ -222,6 +231,32 @@ export default async function BusinessPage({ params }: { params: Promise<{ slug:
           </div>
         </div>
       </section>
+
+      {GALLERY[b.key] && (
+        <section className="section border-t border-line">
+          <div className="container-x">
+            <h2 className="text-[28px] leading-[1.15] font-semibold sm:text-[36px]">{b.name} at work</h2>
+            <div className="mt-10 grid grid-cols-2 gap-4 lg:grid-cols-3">
+              {GALLERY[b.key]!.map((g, k) => (
+                <figure key={g.image} className={`group relative overflow-hidden rounded-2xl ${k === 0 ? "col-span-2 row-span-2" : ""}`}>
+                  <Img name={g.image} alt={g.caption} ratio={k === 0 ? "aspect-[4/3] h-full" : "aspect-[4/3]"} sizes="(max-width: 1024px) 50vw, 33vw" className="[&_img]:transition-transform [&_img]:duration-700 group-hover:[&_img]:scale-105" />
+                  <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-navy-950/80 to-transparent p-4 pt-10 text-[15px] font-semibold text-white">{g.caption}</figcaption>
+                </figure>
+              ))}
+            </div>
+            {PARTNER_LOGOS.some((p) => p.business === b.key) && (
+              <ul className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-5">
+                {PARTNER_LOGOS.filter((p) => p.business === b.key).map((p) => (
+                  <li key={p.name} className="grid h-20 place-items-center rounded-xl border border-line bg-white p-4">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={p.src} alt={p.name} loading="lazy" className="max-h-12 w-auto object-contain" />
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+        </section>
+      )}
 
       {b.gallery && (
         <section className="section border-t border-line">

@@ -41,7 +41,7 @@ export const DETAIL: Record<BusinessKey, Detail> = {
       { title: "Supply and install", text: "Delivery nationwide and installation by our technicians, with staff training." },
       { title: "After-care", text: "Manufacturer warranty plus FERS service, maintenance and spare parts." },
     ],
-    partners: ["Moretti Forni", "Bartech", "Sirman", "Waring", "HDS", "Eco Cold", "Dupla", "Jettino", "Valmar", "CB Equipment"],
+    partners: ["Moretti Forni", "Bartech", "Sirman", "Waring", "HDS", "Eco Cold", "Dupla", "Jettino", "Valmar", "Arcaboa", "CB Equipment"],
     clients: ["Kilimanjaro Restaurants", "Hartleys Supermarket", "Justrite Stores", "Jendol Supermarket", "Market Square"],
     faqs: [
       { q: "Does FERS deliver outside Lagos?", a: "Yes. FERS delivers nationwide and has extended service to Abuja, Port Harcourt and Kano." },
