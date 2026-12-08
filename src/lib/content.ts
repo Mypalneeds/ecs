@@ -138,8 +138,8 @@ export const BUSINESSES: Business[] = [
     full: "Creative Branding Solutions",
     former: "ECS Promo",
     since: "2009",
-    url: "https://creativebrandingsolutions.ng/",
-    domain: "creativebrandingsolutions.ng",
+    url: "https://creativebrandingsolutions.com.ng/",
+    domain: "creativebrandingsolutions.com.ng",
     accent: "#b0236f",
     image: "cbs",
     tel: "+234 806 000 1122",
@@ -153,10 +153,10 @@ export const BUSINESSES: Business[] = [
       "Campaigns delivered for Nestlé, Unilever, Cadbury, Diageo, P&G and Promasidor",
     ],
     links: [
-      { label: "Services", href: "https://creativebrandingsolutions.ng/services.html" },
-      { label: "Portfolio", href: "https://creativebrandingsolutions.ng/portfolio.html" },
-      { label: "About CBS", href: "https://creativebrandingsolutions.ng/about.html" },
-      { label: "Request a quote", href: "https://creativebrandingsolutions.ng/contact.html" },
+      { label: "Services", href: "https://creativebrandingsolutions.com.ng/services.html" },
+      { label: "Portfolio", href: "https://creativebrandingsolutions.com.ng/portfolio.html" },
+      { label: "About CBS", href: "https://creativebrandingsolutions.com.ng/about.html" },
+      { label: "Request a quote", href: "https://creativebrandingsolutions.com.ng/contact.html" },
     ],
   },
 ];
@@ -181,7 +181,7 @@ export const INDUSTRIES: Industry[] = [
       { business: "fers", text: "Shelving, checkout counters, display chillers, island freezers and cold rooms", href: "https://fers.com.ng/supermarket-solutions.php" },
       { business: "eps-nigeria", text: "Back-of-house racking and shelving for stockrooms and distribution centres", href: "https://epsnigeria.com.ng/products.html#shelving" },
       { business: "foodpack-solutions", text: "Bakery, deli and coffee-counter packaging", href: "https://foodpacksolutions.com.ng/products.php" },
-      { business: "creative-branding-solutions", text: "Aisle signage, POSM and retailer promotions", href: "https://creativebrandingsolutions.ng/services.html" },
+      { business: "creative-branding-solutions", text: "Aisle signage, POSM and retailer promotions", href: "https://creativebrandingsolutions.com.ng/services.html" },
     ],
   },
   {
@@ -192,7 +192,7 @@ export const INDUSTRIES: Industry[] = [
     rows: [
       { business: "fers", text: "Rotary ovens, spiral mixers, dough dividers, combi ovens, fryers and cold rooms", href: "https://fers.com.ng/bakery-solutions.php" },
       { business: "foodpack-solutions", text: "Drink cups, ice cream cups, burger and meal boxes, pizza boxes and paper bags", href: "https://foodpacksolutions.com.ng/products.php" },
-      { business: "creative-branding-solutions", text: "Branded packaging artwork, menu boards and staff merchandise", href: "https://creativebrandingsolutions.ng/services.html" },
+      { business: "creative-branding-solutions", text: "Branded packaging artwork, menu boards and staff merchandise", href: "https://creativebrandingsolutions.com.ng/services.html" },
       { business: "eps-nigeria", text: "Dry-store shelving and racking for central kitchens", href: "https://epsnigeria.com.ng/products.html#shelving" },
     ],
   },
@@ -204,7 +204,7 @@ export const INDUSTRIES: Industry[] = [
     rows: [
       { business: "eps-nigeria", text: "Pallet, drive-in, shuttle and cantilever racking, mezzanines and SEMA rack inspection", href: "https://epsnigeria.com.ng/" },
       { business: "fers", text: "Walk-in cold rooms and blast chillers for perishable stock", href: "https://fers.com.ng/cold-room-lagos.php" },
-      { business: "creative-branding-solutions", text: "Safety signage, wayfinding and site branding", href: "https://creativebrandingsolutions.ng/services.html" },
+      { business: "creative-branding-solutions", text: "Safety signage, wayfinding and site branding", href: "https://creativebrandingsolutions.com.ng/services.html" },
       { business: "foodpack-solutions", text: "Food-grade paper packaging for food and beverage producers", href: "https://foodpacksolutions.com.ng/customize.php" },
     ],
   },
@@ -214,7 +214,7 @@ export const INDUSTRIES: Industry[] = [
     image: "industry-fmcg",
     intro: "FMCG brands need promotions that move stock, sampling that gets products into hands, and storage that keeps distribution running.",
     rows: [
-      { business: "creative-branding-solutions", text: "Consumer, retailer and institutional promotions, gifting and POSM", href: "https://creativebrandingsolutions.ng/" },
+      { business: "creative-branding-solutions", text: "Consumer, retailer and institutional promotions, gifting and POSM", href: "https://creativebrandingsolutions.com.ng/" },
       { business: "foodpack-solutions", text: "Sampling cups and custom printed packaging for launches", href: "https://foodpacksolutions.com.ng/customize.php" },
       { business: "eps-nigeria", text: "Racking for distribution warehouses and depots", href: "https://epsnigeria.com.ng/products.html#racking" },
       { business: "fers", text: "Display chillers and freezers placed in retail outlets", href: "https://fers.com.ng/cold-storage.php" },

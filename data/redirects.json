@@ -856,56 +856,56 @@
  {
   "from": "/promo/",
   "title": "promo",
-  "to": "https://creativebrandingsolutions.ng/",
+  "to": "https://creativebrandingsolutions.com.ng/",
   "status": 301,
   "group": "CBS"
  },
  {
   "from": "/promo/end-user-promotions/",
   "title": "End User Promotions",
-  "to": "https://creativebrandingsolutions.ng/services.html",
+  "to": "https://creativebrandingsolutions.com.ng/services.html",
   "status": 301,
   "group": "CBS"
  },
  {
   "from": "/promo/retail-promotions/",
   "title": "Retail Promotions",
-  "to": "https://creativebrandingsolutions.ng/services.html",
+  "to": "https://creativebrandingsolutions.com.ng/services.html",
   "status": 301,
   "group": "CBS"
  },
  {
   "from": "/promo/institutional-promotions/",
   "title": "Institutional Promotions",
-  "to": "https://creativebrandingsolutions.ng/services.html",
+  "to": "https://creativebrandingsolutions.com.ng/services.html",
   "status": 301,
   "group": "CBS"
  },
  {
   "from": "/end-user-products/",
   "title": "End User Products",
-  "to": "https://creativebrandingsolutions.ng/services.html",
+  "to": "https://creativebrandingsolutions.com.ng/services.html",
   "status": 301,
   "group": "CBS"
  },
  {
   "from": "/retail-products/",
   "title": "Retail Products",
-  "to": "https://creativebrandingsolutions.ng/services.html",
+  "to": "https://creativebrandingsolutions.com.ng/services.html",
   "status": 301,
   "group": "CBS"
  },
  {
   "from": "/institutional-products/",
   "title": "Institutional Products",
-  "to": "https://creativebrandingsolutions.ng/services.html",
+  "to": "https://creativebrandingsolutions.com.ng/services.html",
   "status": 301,
   "group": "CBS"
  },
  {
   "from": "/promo/testimonals/",
   "title": "Testimonals",
-  "to": "https://creativebrandingsolutions.ng/portfolio.html",
+  "to": "https://creativebrandingsolutions.com.ng/portfolio.html",
   "status": 301,
   "group": "CBS"
  },

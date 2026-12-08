@@ -11,6 +11,7 @@ export interface Slide {
   cta: { label: string; href: string };
   secondary?: { label: string; href: string };
   accent?: string;
+  tab?: string;
 }
 
 const INTERVAL = 6500;
@@ -70,7 +71,7 @@ export default function HeroSlider({ slides }: { slides: Slide[] }) {
                 className={`absolute inset-0 -z-10 h-full w-full object-cover transition-transform duration-[7000ms] ease-out ${active ? "scale-105" : "scale-100"}`}
               />
               <div className="absolute inset-0 -z-10 bg-gradient-to-r from-navy-950 via-navy-950/85 to-navy-950/35" />
-              <div className="container-x flex min-h-[560px] flex-col justify-center py-24 sm:min-h-[620px] lg:min-h-[660px]">
+              <div className="container-x flex min-h-[540px] flex-col justify-center pt-14 pb-40 sm:pb-48 sm:min-h-[680px] lg:min-h-[740px]">
                 <div className="max-w-2xl">
                   <p className="flex items-center gap-2 text-sm font-medium text-white/75">
                     {s.accent && <span className="h-2 w-2 rounded-full" style={{ background: s.accent }} />}
@@ -104,7 +105,7 @@ export default function HeroSlider({ slides }: { slides: Slide[] }) {
 
       {n > 1 && (
         <div className="absolute inset-x-0 bottom-0 z-20">
-          <div className="container-x flex items-center justify-between gap-6 pb-8">
+          <div className="container-x flex items-center justify-between gap-6 pb-20 sm:pb-24">
             <div className="flex flex-1 gap-2" role="tablist" aria-label="Choose slide">
               {slides.map((s, k) => (
                 <button
@@ -114,14 +115,19 @@ export default function HeroSlider({ slides }: { slides: Slide[] }) {
                   aria-selected={k === i}
                   aria-label={`Slide ${k + 1}: ${s.kicker}`}
                   onClick={() => go(k)}
-                  className="group relative h-11 max-w-24 flex-1"
+                  className="group relative h-11 max-w-24 flex-1 sm:h-14 sm:max-w-44"
                 >
-                  <span className="absolute inset-x-0 top-1/2 h-[3px] -translate-y-1/2 overflow-hidden rounded-full bg-white/25">
+                  <span className="absolute inset-x-0 top-1/2 h-[3px] -translate-y-1/2 overflow-hidden rounded-full bg-white/25 sm:top-2 sm:translate-y-0">
                     <span
                       key={`${i}-${paused}`}
                       className={`block h-full bg-white ${k < i ? "w-full" : k === i ? (paused ? "w-full" : "animate-[grow_6500ms_linear_forwards]") : "w-0"}`}
                     />
                   </span>
+                  {s.tab && (
+                    <span className={`absolute inset-x-0 bottom-0 hidden truncate text-left text-[13px] font-medium transition-colors sm:block ${k === i ? "text-white" : "text-white/55 group-hover:text-white/80"}`}>
+                      {s.tab}
+                    </span>
+                  )}
                 </button>
               ))}
             </div>

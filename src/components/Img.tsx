@@ -63,3 +63,16 @@ export default function Img({
 export function hasImage(name: string) {
   return fs.existsSync(path.join(DIR, `${name}.webp`));
 }
+
+/** The first of the given images that exists, else the first name (renders a placeholder). */
+export function pick(...names: string[]) {
+  return names.find(hasImage) ?? names[0];
+}
+
+/** Stand-in images for industries until their own photos are supplied. */
+export const INDUSTRY_FALLBACK: Record<string, string> = {
+  "industry-retail": "business-fers-card",
+  "industry-bakery-qsr": "foodpack-burger",
+  "industry-warehouse": "business-eps-card",
+  "industry-fmcg": "business-cbs-card",
+};

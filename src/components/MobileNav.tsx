@@ -2,8 +2,19 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
+import { BUSINESSES, COMPANY } from "@/lib/content";
 
-export default function MobileNav({ items }: { items: { label: string; href: string }[] }) {
+const ITEMS = [
+  { label: "About ECS", href: "/about/" },
+  { label: "All businesses", href: "/businesses/" },
+  { label: "Industries", href: "/industries/" },
+  { label: "Projects and clients", href: "/projects/" },
+  { label: "Standards", href: "/certifications/" },
+  { label: "CSR", href: "/csr/" },
+  { label: "FAQ", href: "/faq/" },
+];
+
+export default function MobileNav() {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
   useEffect(() => setOpen(false), [pathname]);
@@ -32,9 +43,25 @@ export default function MobileNav({ items }: { items: { label: string; href: str
         </svg>
       </button>
       {open && (
-        <nav id="mobile-nav" aria-label="Main" className="fixed inset-x-0 top-[72px] bottom-0 z-40 overflow-y-auto border-t border-line bg-white">
-          <ul className="container-x divide-y divide-line py-2">
-            {items.map((i) => (
+        <nav id="mobile-nav" aria-label="Main" className="fixed inset-x-0 top-[72px] bottom-0 z-40 overflow-y-auto border-t border-line bg-white md:top-[108px]">
+          <div className="container-x py-6">
+            <p className="text-xs font-semibold tracking-[0.14em] text-muted uppercase">Our businesses</p>
+            <ul className="mt-3 grid grid-cols-2 gap-3">
+              {BUSINESSES.map((b) => (
+                <li key={b.key}>
+                  <Link href={`/businesses/${b.key}/`} className="block overflow-hidden rounded-xl border border-line">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={`/assets/img/business-${b.image}-card-600x450.webp`} alt="" width={600} height={450} className="aspect-[16/10] w-full object-cover" />
+                    <span className="flex items-center gap-2 border-t-2 p-3 text-[15px] font-semibold text-ink" style={{ borderColor: b.accent }}>
+                      {b.name}
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <ul className="container-x divide-y divide-line border-t border-line">
+            {ITEMS.map((i) => (
               <li key={i.href}>
                 <Link href={i.href} className="flex h-14 items-center text-lg font-medium text-ink">
                   {i.label}
@@ -42,10 +69,13 @@ export default function MobileNav({ items }: { items: { label: string; href: str
               </li>
             ))}
           </ul>
-          <div className="container-x pt-4 pb-10">
-            <Link href="/contact/" className="btn w-full bg-navy text-white">
-              Contact us
+          <div className="container-x space-y-3 pt-4 pb-10">
+            <Link href="/contact/" className="btn w-full bg-brand-red text-white">
+              Start a project
             </Link>
+            <a href={`tel:${COMPANY.tel}`} className="btn w-full border border-line text-ink">
+              Call {COMPANY.phone}
+            </a>
           </div>
         </nav>
       )}

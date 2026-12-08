@@ -1,12 +1,13 @@
 import Link from "next/link";
-import { BUSINESSES, COMPANY } from "@/lib/content";
+import { BUSINESSES, COMPANY, INDUSTRIES } from "@/lib/content";
+import { DETAIL } from "@/lib/group";
+import { Arrow } from "./ui";
 
 const GROUP = [
   ["About ECS", "/about/"],
   ["Leadership", "/leadership/"],
-  ["Solutions by industry", "/industries/"],
   ["Projects and clients", "/projects/"],
-  ["Certifications", "/certifications/"],
+  ["Standards and certifications", "/certifications/"],
   ["CSR and foundation", "/csr/"],
   ["FAQ", "/faq/"],
   ["Contact", "/contact/"],
@@ -14,9 +15,37 @@ const GROUP = [
 
 export default function Footer() {
   return (
-    <footer className="bg-navy-950 text-[15px] text-white/70">
+    <footer className="bg-navy-950 text-[15px] text-white/65">
+      {/* Business directory */}
+      <div className="border-b border-white/10">
+        <div className="container-x grid gap-10 py-16 sm:grid-cols-2 lg:grid-cols-4">
+          {BUSINESSES.map((b) => (
+            <div key={b.key}>
+              <a href={b.url} className="group flex items-center gap-2 text-lg font-semibold text-white">
+                <span className="h-2.5 w-2.5 rounded-full" style={{ background: b.accent }} />
+                {b.name}
+                <Arrow className="opacity-0 transition-opacity group-hover:opacity-100" />
+              </a>
+              <p className="mt-1 text-sm text-white/45">formerly {b.former} · {b.domain}</p>
+              <ul className="mt-5 space-y-2.5 text-[14px]">
+                {DETAIL[b.key].services.map((s) => (
+                  <li key={s.href}>
+                    <a href={s.href} className="hover:text-white">{s.title}</a>
+                  </li>
+                ))}
+                <li>
+                  <Link href={`/businesses/${b.key}/`} className="text-white/90 hover:text-white">
+                    {b.name} in ECS Group →
+                  </Link>
+                </li>
+              </ul>
+            </div>
+          ))}
+        </div>
+      </div>
+
       <div className="container-x grid gap-12 py-16 md:grid-cols-12">
-        <div className="md:col-span-4">
+        <div className="md:col-span-5">
           <div className="inline-block rounded-md bg-white px-3 py-2">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/assets/logo.png" alt="ECS Innovative Solutions" width={266} height={100} className="h-9 w-auto" loading="lazy" />
@@ -29,25 +58,17 @@ export default function Footer() {
             <br />
             {COMPANY.locality}, {COMPANY.region}, Nigeria
             <br />
-            <a className="text-white hover:underline" href={`tel:${COMPANY.tel}`}>
-              {COMPANY.phone}
-            </a>
-            <br />
-            <a className="text-white hover:underline" href={`mailto:${COMPANY.email}`}>
-              {COMPANY.email}
-            </a>
+            <a className="text-white hover:underline" href={`tel:${COMPANY.tel}`}>{COMPANY.phone}</a>
+            <span className="mx-2 text-white/30">·</span>
+            <a className="text-white hover:underline" href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a>
           </address>
         </div>
-        <div className="md:col-span-5">
-          <h2 className="text-sm font-semibold text-white">Our businesses</h2>
+        <div className="md:col-span-4">
+          <h2 className="text-sm font-semibold text-white">Solutions by industry</h2>
           <ul className="mt-4 space-y-3">
-            {BUSINESSES.map((b) => (
-              <li key={b.key} className="flex flex-wrap items-baseline gap-x-2">
-                <span className="h-1.5 w-1.5 translate-y-[-2px] rounded-full" style={{ background: b.accent }} />
-                <a href={b.url} className="text-white hover:underline">
-                  {b.name}
-                </a>
-                <span className="text-sm text-white/50">formerly {b.former}</span>
+            {INDUSTRIES.map((i) => (
+              <li key={i.key}>
+                <Link href={`/industries/${i.key}/`} className="hover:text-white">{i.name}</Link>
               </li>
             ))}
           </ul>
@@ -57,9 +78,7 @@ export default function Footer() {
           <ul className="mt-4 space-y-3">
             {GROUP.map(([l, h]) => (
               <li key={h}>
-                <Link href={h} className="hover:text-white">
-                  {l}
-                </Link>
+                <Link href={h} className="hover:text-white">{l}</Link>
               </li>
             ))}
           </ul>
@@ -71,6 +90,7 @@ export default function Footer() {
           <p className="flex flex-wrap gap-x-5 gap-y-1">
             <Link href="/privacy-policy/" className="hover:text-white">Privacy</Link>
             <Link href="/terms-conditions/" className="hover:text-white">Terms</Link>
+            <a href="/llms.txt" className="hover:text-white">llms.txt</a>
             <a href={COMPANY.social.linkedin} rel="me" className="hover:text-white">LinkedIn</a>
             <a href={COMPANY.social.facebook} rel="me" className="hover:text-white">Facebook</a>
           </p>
