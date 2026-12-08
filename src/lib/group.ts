@@ -137,6 +137,12 @@ export const DETAIL: Record<BusinessKey, Detail> = {
       { label: "Instagram", href: "https://www.instagram.com/foodpack_solutions" },
       { label: "Facebook", href: "https://web.facebook.com/foodpacksolutionsng" },
     ],
+    articles: [
+      { title: "Custom food packaging in Nigeria", href: "https://foodpacksolutions.com.ng/blog/post.php?slug=custom-food-packaging-in-nigeria" },
+      { title: "Takeaway packaging supplier in Nigeria: what to look for", href: "https://foodpacksolutions.com.ng/blog/post.php?slug=takeaway-packaging-supplier-in-nigeria-what-to-look-for" },
+      { title: "Paper cups supplier in Nigeria for food and beverage businesses", href: "https://foodpacksolutions.com.ng/blog/post.php?slug=paper-cups-supplier-in-nigeria-reliable-partner-for-food-and-beverage-businesses" },
+      { title: "Where to buy paper packaging for your food business in Lagos", href: "https://foodpacksolutions.com.ng/blog/post.php?slug=where-to-buy-paper-packaging-for-your-food-business-in-lagos" },
+    ],
     standards: ["FSSC 22000 (Bureau Veritas, cert. IND.25.12096/FS/U/1, valid to 7 July 2028)", "Food-grade board (FDA 21 CFR 176.170)"],
   },
   "creative-branding-solutions": {

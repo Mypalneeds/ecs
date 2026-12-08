@@ -50,7 +50,7 @@ export default function Home() {
     key: b.key, name: b.name, former: b.former, since: b.since, url: b.url, domain: b.domain, accent: b.accent, image: b.image, lede: b.lede,
     tagline: DETAIL[b.key].tagline, stats: DETAIL[b.key].stats, services: DETAIL[b.key].services, partners: DETAIL[b.key].partners,
   }));
-  const articles = DETAIL.fers.articles ?? [];
+  const articles = (["fers", "foodpack-solutions"] as const).flatMap((k) => (DETAIL[k].articles ?? []).map((a) => ({ ...a, k })));
   return (
     <>
       <JsonLd data={graph("/", TITLE, DESC, [], [faqLd(FAQ.slice(0, 6))])} />
@@ -422,23 +422,25 @@ export default function Home() {
       {articles.length > 0 && (
         <section className="section border-t border-line bg-paper">
           <div className="container-x">
-            <SectionHead title="Guides from our businesses" intro="Practical buying and set-up guides written by the FERS team for Nigerian retailers, bakers and restaurateurs.">
-              <a href="https://fers.com.ng/blog/" className="inline-flex items-center gap-1.5 font-medium text-navy">
-                FERS blog <External />
-              </a>
+            <SectionHead title="Guides from our businesses" intro="Practical buying and set-up guides written by the FERS and Foodpack teams for Nigerian retailers, bakers, restaurants and food brands.">
+              <span className="flex flex-wrap gap-5">
+                <a href="https://fers.com.ng/blog/" className="inline-flex items-center gap-1.5 font-medium text-navy">FERS blog <External /></a>
+                <a href="https://foodpacksolutions.com.ng/blog/" className="inline-flex items-center gap-1.5 font-medium text-navy">Foodpack blog <External /></a>
+              </span>
             </SectionHead>
             <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-              {articles.map((a, k) => (
-                <a key={a.href} href={a.href} className="group flex flex-col rounded-2xl border border-line bg-white p-6 transition-colors hover:border-ink/30">
-                  <span className="text-sm font-medium" style={{ color: byKey("fers").accent }}>
-                    FERS guide {String(k + 1).padStart(2, "0")}
-                  </span>
-                  <h3 className="mt-3 text-lg leading-snug font-semibold group-hover:text-navy">{a.title}</h3>
-                  <span className="mt-auto inline-flex items-center gap-1.5 pt-6 text-sm text-muted group-hover:text-navy">
-                    Read on fers.com.ng <External />
-                  </span>
-                </a>
-              ))}
+              {articles.map((a) => {
+                const b = byKey(a.k);
+                return (
+                  <a key={a.href} href={a.href} className="group flex flex-col rounded-2xl border border-line border-t-[3px] bg-white p-6 transition-colors hover:border-ink/30" style={{ borderTopColor: b.accent }}>
+                    <span className="text-sm font-medium" style={{ color: b.accent }}>{b.name} guide</span>
+                    <h3 className="mt-3 text-lg leading-snug font-semibold group-hover:text-navy">{a.title}</h3>
+                    <span className="mt-auto inline-flex items-center gap-1.5 pt-6 text-sm text-muted group-hover:text-navy">
+                      Read on {b.domain} <External />
+                    </span>
+                  </a>
+                );
+              })}
             </div>
           </div>
         </section>
