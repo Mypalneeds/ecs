@@ -5,6 +5,7 @@ import { CtaBand } from "@/components/Blocks";
 import { Arrow, External, JsonLd, btn } from "@/components/ui";
 import { BUSINESSES, INDUSTRIES, SITE } from "@/lib/content";
 import { graph, pageMeta } from "@/lib/seo";
+import ALT from "@data/alt-text.json";
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -90,6 +91,35 @@ export default async function BusinessPage({ params }: { params: Promise<{ slug:
           </div>
         </div>
       </section>
+
+      {b.gallery && (
+        <section className="section border-t border-line">
+          <div className="container-x">
+            <h2 className="text-[28px] font-semibold sm:text-[32px]">Products</h2>
+            <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+              {b.gallery.map((g) => (
+                <a key={g.image} href={g.href} className="group overflow-hidden rounded-xl border border-line">
+                  <div className="aspect-[4/3] overflow-hidden bg-paper">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={`/assets/img/${g.image}.webp`}
+                      alt={(ALT as Record<string, string>)[g.image] ?? g.label}
+                      width={800}
+                      height={600}
+                      loading="lazy"
+                      decoding="async"
+                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                    />
+                  </div>
+                  <div className="flex items-center justify-between gap-3 p-4 font-medium text-ink group-hover:text-navy">
+                    {g.label} <External className="text-muted" />
+                  </div>
+                </a>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       <section className="section border-y border-line bg-paper">
         <div className="container-x">

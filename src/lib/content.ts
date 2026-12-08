@@ -35,6 +35,7 @@ export interface Business {
   lede: string;
   points: string[];
   links: { label: string; href: string }[];
+  gallery?: { image: string; label: string; href: string }[];
 }
 
 export const BUSINESSES: Business[] = [
@@ -123,6 +124,12 @@ export const BUSINESSES: Business[] = [
       { label: "Meal and burger boxes", href: "https://foodpacksolutions.com.ng/products.php?category=meal-boxes" },
       { label: "Custom packaging", href: "https://foodpacksolutions.com.ng/customize.php" },
       { label: "Packaging FAQs", href: "https://foodpacksolutions.com.ng/faqs.php" },
+    ],
+    gallery: [
+      { image: "foodpack-burger", label: "Burger boxes", href: "https://foodpacksolutions.com.ng/products.php?category=burger-boxes" },
+      { image: "foodpack-coffee", label: "Coffee cups", href: "https://foodpacksolutions.com.ng/products.php?category=coffee-cups" },
+      { image: "foodpack-ice", label: "Ice cream cups", href: "https://foodpacksolutions.com.ng/products.php?category=ice-cream-cups" },
+      { image: "foodpack-paper", label: "Paper bags", href: "https://foodpacksolutions.com.ng/products.php?category=paper-bags" },
     ],
   },
   {
