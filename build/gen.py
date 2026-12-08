@@ -17,7 +17,7 @@ PAGES=[]
 def logo():
     return '<a class="logo" href="/" aria-label="ECS Group home"><svg viewBox="0 0 74 40" width="60" height="32" aria-hidden="true"><rect x="0" y="6" width="8" height="28" fill="var(--red)"/><text x="14" y="31" font-family="Archivo,Arial,sans-serif" font-weight="800" font-size="29" letter-spacing="-1" fill="currentColor">ECS</text></svg><span>Group</span></a>'
 def img(name,alt,cls="ph",eager=False):
-    return f'<div class="{cls}"><img src="/assets/img/{name}.webp" alt="{E(alt)}" {"fetchpriority=high" if eager else "loading=lazy"} decoding="async" onerror="this.remove()"></div>'
+    return f'<div class="{cls}" data-l="{E(alt)}"><img src="/assets/img/{name}.webp" alt="{E(alt)}" {"fetchpriority=high" if eager else "loading=lazy"} decoding="async" onerror="this.remove()"></div>'
 def page(path,title,desc,body,crumbs=None,extra_ld=None,h1=None,noindex=False,prio="0.7"):
     url=SITE+path
     graph=[ORG,{"@type":"WebPage","@id":url+"#page","url":url,"name":title,"description":desc,"isPartOf":{"@type":"WebSite","@id":SITE+"/#site","url":SITE+"/","name":"ECS Group","publisher":{"@id":SITE+"/#org"}},"about":{"@id":SITE+"/#org"},"inLanguage":"en-NG","dateModified":TODAY}]
@@ -84,7 +84,7 @@ def map_svg():
 # ---------- HOME ----------
 figs=[("2009","founded in Lagos"),("4","B2B businesses"),("1,000+","customers served"),("500+","warehouse projects"),("36","states reached")]
 fig_html="".join(f'<div><b>{a}</b><span>{b}</span></div>' for a,b in figs)
-biz_cards="".join(f'''<article class="biz" style="--c:{b["color"]}">{img("business-"+b["key"].split("-")[0]+"-card" if b["key"]!="creative-branding-solutions" else "business-cbs-card",b["short"],"ph r43")}<div><p class="former">Formerly {E(b["former"])}</p><h3><a href="/businesses/{b["key"]}/">{E(b["name"])}</a></h3><p>{E(b["lede"])}</p><ul class="links">{"".join(f'<li><a href="{u}">{E(n)}</a></li>' for n,u in b["links"][:3])}</ul><p><a class="btn" href="{b["url"]}">Visit {E(b["name"])}</a></p></div></article>''' for b in BIZ)
+biz_cards="".join(f'''<article class="biz" style="--c:{b["color"]}">{img("business-"+b["key"].split("-")[0]+"-card" if b["key"]!="creative-branding-solutions" else "business-cbs-card",b["short"],"ph r169c")}<div><p class="former">Formerly {E(b["former"])}</p><h3><a href="/businesses/{b["key"]}/">{E(b["name"])}</a></h3><p>{E(b["lede"])}</p><ul class="links">{"".join(f'<li><a href="{u}">{E(n)}</a></li>' for n,u in b["links"][:3])}</ul><p><a class="btn" href="{b["url"]}">Visit {E(b["name"])}</a></p></div></article>''' for b in BIZ)
 ind_rows="".join(f'<a class="ind" href="/industries/{i["key"]}/"><b>{E(i["name"])}</b><span>{" ".join(tag(BY[r[0]]) for r in i["rows"])}</span></a>' for i in IND)
 testis="".join(f'<blockquote style="--c:{BY[k]["color"]}"><p>“{E(q)}”</p><cite>{E(w)} · client of {E(BY[k]["name"])}</cite></blockquote>' for q,w,k in TESTI[:3])
 home=f'''<section class="hero band"><div class="hgrid"><div class="htext"><H1><p class="lead">ECS Group is the Lagos parent company behind FERS, EPS Nigeria, Foodpack Solutions and Creative Branding Solutions. Since 2009 we have equipped stores, kitchens, warehouses and brands across Nigeria.</p><p><a class="btn big" href="/businesses/">Find the right business</a> <a class="btn ghost big" href="/contact/">Talk to the group</a></p></div>{map_svg()}</div></section>
@@ -134,7 +134,7 @@ for b in BIZ:
     page(f'/businesses/{b["key"]}/',f'{b["name"]} (formerly {b["former"]}) | ECS Group',f'{b["name"]}, formerly {b["former"]}, is part of ECS Group. {b["short"]}',body,[("Businesses","/businesses/"),(b["name"],f'/businesses/{b["key"]}/')],extra_ld=ld,h1=b["full"] if b["key"]!="creative-branding-solutions" else "Creative Branding Solutions")
 
 # ---------- INDUSTRIES ----------
-ihub="".join(f'<article class="biz">{img(i["img"],i["name"],"ph r43")}<div><h3><a href="/industries/{i["key"]}/">{E(i["name"])}</a></h3><p>{E(i["intro"])}</p><p>{" ".join(tag(BY[r[0]]) for r in i["rows"])}</p></div></article>' for i in IND)
+ihub="".join(f'<article class="biz">{img(i["img"],i["name"],"ph r169c")}<div><h3><a href="/industries/{i["key"]}/">{E(i["name"])}</a></h3><p>{E(i["intro"])}</p><p>{" ".join(tag(BY[r[0]]) for r in i["rows"])}</p></div></article>' for i in IND)
 page("/industries/","Solutions by Industry | ECS Group Nigeria","How ECS Group's four businesses work together for supermarkets, bakeries and QSRs, warehouses and manufacturers, and FMCG brands in Nigeria.",
  f'<section class="band phead"><H1><p class="lead">Start with your industry. Each page shows which ECS businesses cover which part of your project, with direct links to the products.</p></section><section class="band"><div class="bizgrid">{ihub}</div></section>{cta()}',[("Industries","/industries/")],h1="Solutions by industry")
 for i in IND:

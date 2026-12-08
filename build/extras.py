@@ -24,6 +24,13 @@ L+=["</IfModule>","","<IfModule mod_deflate.c>","AddOutputFilterByType DEFLATE t
 "<IfModule mod_expires.c>","ExpiresActive On","ExpiresByType image/webp \"access plus 1 year\"","ExpiresByType text/css \"access plus 1 month\"","ExpiresByType application/javascript \"access plus 1 month\"","ExpiresByType text/html \"access plus 1 hour\"","</IfModule>",
 "<IfModule mod_headers.c>","Header set X-Content-Type-Options nosniff","Header set Referrer-Policy strict-origin-when-cross-origin","Header set X-Frame-Options SAMEORIGIN","</IfModule>"]
 open(f"{OUT}/.htaccess","w").write("\n".join(L)+"\n")
+# Netlify _redirects (same map as .htaccess)
+N=["# Netlify redirects generated from build/redirects.py","/sitemap_index.xml /sitemap.xml 301","/page-sitemap.xml /sitemap.xml 301","/post-sitemap.xml /sitemap.xml 301","/wp-admin/* /410.html 410","/wp-login.php /410.html 410","/feed/* /410.html 410"]
+for old,title,dest,code,grp in R:
+    if code==200: continue
+    if code==410: N.append(f"{old} /410.html 410")
+    else: N.append(f"{old} {dest} 301")
+open(f"{OUT}/_redirects","w").write("\n".join(N)+"\n")
 # llms.txt
 b="\n".join(f"- [{x['name']}]({x['url']}): formerly {x['former']}. {x['short']}" for x in BIZ)
 llms=f"""# ECS Group
