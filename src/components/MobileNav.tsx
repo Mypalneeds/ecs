@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { usePathname } from "next/navigation";
 import { BUSINESSES, COMPANY } from "@/lib/content";
 
@@ -42,8 +43,9 @@ export default function MobileNav() {
           )}
         </svg>
       </button>
-      {open && (
-        <nav id="mobile-nav" aria-label="Main" className="fixed inset-x-0 top-[72px] bottom-0 z-40 overflow-y-auto border-t border-line bg-white md:top-[108px]">
+      {open &&
+        createPortal(
+        <nav id="mobile-nav" aria-label="Main" className="fixed inset-x-0 top-[72px] bottom-0 z-[45] lg:hidden overflow-y-auto border-t border-line bg-white md:top-[108px]">
           <div className="container-x py-6">
             <p className="text-xs font-semibold tracking-[0.14em] text-muted uppercase">Our businesses</p>
             <ul className="mt-3 grid grid-cols-2 gap-3">
@@ -77,8 +79,9 @@ export default function MobileNav() {
               Call {COMPANY.phone}
             </a>
           </div>
-        </nav>
-      )}
+        </nav>,
+          document.body,
+        )}
     </div>
   );
 }

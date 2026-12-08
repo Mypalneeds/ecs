@@ -5,7 +5,11 @@ export const BIZ_LOGO: Partial<Record<BusinessKey, { src: string; onDark?: boole
   fers: { src: "/assets/logos/fers.webp" },
   "eps-nigeria": { src: "/assets/logos/eps-nigeria.webp" },
   "foodpack-solutions": { src: "/assets/logos/foodpack-solutions-white.webp", onDark: true },
+  "creative-branding-solutions": { src: "/assets/logos/creative-branding-solutions.webp" },
 };
+
+// Galleries shot in portrait (CBS studio photos) use a 3:4 grid.
+export const PORTRAIT_GALLERY: BusinessKey[] = ["creative-branding-solutions"];
 
 // Brands named as authorised-distributor or exclusive partners on fers.com.ng and epsnigeria.com.ng.
 export const PARTNER_LOGOS: { name: string; src: string; business: BusinessKey }[] = (
@@ -58,6 +62,14 @@ export const GALLERY: Partial<Record<BusinessKey, { image: string; caption: stri
     { image: "foodpack-g5", caption: "Ice cream cups" },
     { image: "foodpack-g6", caption: "Kraft paper bags" },
   ],
+  "creative-branding-solutions": [
+    { image: "cbs-g1", caption: "Counter display unit" },
+    { image: "cbs-g2", caption: "Printed standee cut-outs" },
+    { image: "cbs-g3", caption: "Shelf pennant signs" },
+    { image: "cbs-g4", caption: "Branded market umbrella" },
+    { image: "cbs-g5", caption: "Branded laptop bag" },
+    { image: "cbs-g6", caption: "Promotional T-shirt and uniform" },
+  ],
 };
 
 export const WORK: { image: string; caption: string; business: BusinessKey; span: string }[] = [
@@ -68,7 +80,7 @@ export const WORK: { image: string; caption: string; business: BusinessKey; span
   { image: "work-coldroom", caption: "Cold room commissioning", business: "fers", span: "" },
   { image: "work-forklift", caption: "Racking built around your forklifts", business: "eps-nigeria", span: "md:row-span-2" },
   { image: "work-supermarket", caption: "Supermarket chillers and shelving", business: "fers", span: "md:col-span-2" },
-  { image: "work-kitchen-service", caption: "Kitchen service and maintenance", business: "fers", span: "" },
+  { image: "work-pos", caption: "Counter display boards (POSM)", business: "creative-branding-solutions", span: "" },
 ];
 
 export const CASES: { image: string; client: string; place: string; work: string; date: string; business: BusinessKey }[] = [

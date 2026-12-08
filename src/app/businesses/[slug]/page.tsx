@@ -6,7 +6,7 @@ import { Arrow, External, JsonLd, btn } from "@/components/ui";
 import { BUSINESSES, INDUSTRIES, SITE } from "@/lib/content";
 import { faqLd, graph, pageMeta } from "@/lib/seo";
 import { DETAIL } from "@/lib/group";
-import { BIZ_LOGO, GALLERY, PARTNER_LOGOS } from "@/lib/assets";
+import { BIZ_LOGO, GALLERY, PARTNER_LOGOS, PORTRAIT_GALLERY } from "@/lib/assets";
 import Img from "@/components/Img";
 import ALT from "@data/alt-text.json";
 
@@ -236,13 +236,17 @@ export default async function BusinessPage({ params }: { params: Promise<{ slug:
         <section className="section border-t border-line">
           <div className="container-x">
             <h2 className="text-[28px] leading-[1.15] font-semibold sm:text-[36px]">{b.name} at work</h2>
-            <div className="mt-10 grid grid-cols-2 gap-4 lg:grid-cols-3">
-              {GALLERY[b.key]!.map((g, k) => (
-                <figure key={g.image} className={`group relative overflow-hidden rounded-2xl ${k === 0 ? "col-span-2 row-span-2" : ""}`}>
-                  <Img name={g.image} alt={g.caption} ratio={k === 0 ? "aspect-[4/3] h-full" : "aspect-[4/3]"} sizes="(max-width: 1024px) 50vw, 33vw" className="[&_img]:transition-transform [&_img]:duration-700 group-hover:[&_img]:scale-105" />
+            <div className={`mt-10 grid grid-cols-2 gap-4 ${PORTRAIT_GALLERY.includes(b.key) ? "lg:grid-cols-6" : "lg:grid-cols-3"}`}>
+              {GALLERY[b.key]!.map((g, k) => {
+                const portrait = PORTRAIT_GALLERY.includes(b.key);
+                const big = !portrait && k === 0;
+                return (
+                <figure key={g.image} className={`group relative overflow-hidden rounded-2xl ${big ? "col-span-2 row-span-2" : ""}`}>
+                  <Img name={g.image} alt={g.caption} ratio={portrait ? "aspect-[3/4]" : big ? "aspect-[4/3] h-full" : "aspect-[4/3]"} sizes="(max-width: 1024px) 50vw, 33vw" className="[&_img]:transition-transform [&_img]:duration-700 group-hover:[&_img]:scale-105" />
                   <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-navy-950/80 to-transparent p-4 pt-10 text-[15px] font-semibold text-white">{g.caption}</figcaption>
                 </figure>
-              ))}
+                );
+              })}
             </div>
             {PARTNER_LOGOS.some((p) => p.business === b.key) && (
               <ul className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-5">
