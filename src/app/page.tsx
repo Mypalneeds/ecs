@@ -16,6 +16,9 @@ const DESC =
 
 export const metadata = pageMeta("/", TITLE, DESC);
 
+// Slider images that differ from each business's default hero.
+const SLIDE_IMAGE: Partial<Record<string, string>> = { "foodpack-solutions": "extra-paper-packaging" };
+
 const ALL_SLIDES: Slide[] = [
   {
     image: "home-hero",
@@ -27,7 +30,7 @@ const ALL_SLIDES: Slide[] = [
     secondary: { label: "Start a project", href: "/contact/" },
   },
   ...BUSINESSES.map((b) => ({
-    image: `business-${b.image}-hero`,
+    image: SLIDE_IMAGE[b.key] ?? `business-${b.image}-hero`,
     tab: b.name,
     kicker: `${b.name} · formerly ${b.former}`,
     title: DETAIL[b.key].tagline.replace(/\.$/, ""),
@@ -46,7 +49,10 @@ const STANDARDS = [
 ];
 
 export default function Home() {
-  const slides = ALL_SLIDES.filter((s) => hasImage(s.image)).map((s) => ({ ...s, small: hasImage(`${s.image}-960x540`) ? `${s.image}-960x540.webp` : undefined }));
+  const slides = ALL_SLIDES.filter((s) => hasImage(s.image)).map((s) => {
+    const small = ["960x540", "960x720"].map((d) => `${s.image}-${d}`).find(hasImage);
+    return { ...s, small: small ? `${small}.webp` : undefined };
+  });
   const explorer = BUSINESSES.map((b) => ({
     key: b.key, name: b.name, former: b.former, since: b.since, url: b.url, domain: b.domain, accent: b.accent, image: b.image, lede: b.lede,
     tagline: DETAIL[b.key].tagline, stats: DETAIL[b.key].stats, services: DETAIL[b.key].services, partners: DETAIL[b.key].partners,
