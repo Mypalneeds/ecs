@@ -45,7 +45,7 @@ export default function MobileNav() {
       </button>
       {open &&
         createPortal(
-        <nav id="mobile-nav" aria-label="Main" className="fixed inset-x-0 top-[72px] bottom-0 z-[45] lg:hidden overflow-y-auto border-t border-line bg-white md:top-[108px]">
+        <nav id="mobile-nav" aria-label="Main" onClick={(e) => { if ((e.target as HTMLElement).closest("a")) setOpen(false); }} className="fixed inset-x-0 top-[72px] bottom-0 z-[45] lg:hidden overflow-y-auto border-t border-line bg-white md:top-[108px]">
           <div className="container-x py-6">
             <p className="text-xs font-semibold tracking-[0.14em] text-muted uppercase">Our businesses</p>
             <ul className="mt-3 grid grid-cols-2 gap-3">
