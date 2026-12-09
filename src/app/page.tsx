@@ -1,5 +1,5 @@
 import Link from "next/link";
-import Img, { hasImage, pick, INDUSTRY_FALLBACK } from "@/components/Img";
+import Img, { hasImage, pick, srcSet, mobileSrc, INDUSTRY_FALLBACK } from "@/components/Img";
 import HeroSlider, { type Slide } from "@/components/HeroSlider";
 import BusinessExplorer from "@/components/BusinessExplorer";
 import Testimonials from "@/components/Testimonials";
@@ -50,11 +50,10 @@ const STANDARDS = [
 
 export default function Home() {
   const slides = ALL_SLIDES.filter((s) => hasImage(s.image)).map((s) => {
-    const small = ["960x540", "960x720"].map((d) => `${s.image}-${d}`).find(hasImage);
-    return { ...s, small: small ? `${small}.webp` : undefined };
+    return { ...s, srcSet: srcSet(s.image), mobile: mobileSrc(s.image) };
   });
   const explorer = BUSINESSES.map((b) => ({
-    key: b.key, name: b.name, former: b.former, since: b.since, url: b.url, domain: b.domain, accent: b.accent, image: b.image, lede: b.lede,
+    key: b.key, name: b.name, former: b.former, since: b.since, url: b.url, domain: b.domain, accent: b.accent, ink: b.ink, image: b.image, lede: b.lede,
     tagline: DETAIL[b.key].tagline, stats: DETAIL[b.key].stats, services: DETAIL[b.key].services, partners: DETAIL[b.key].partners,
   }));
   const articles = (["fers", "foodpack-solutions"] as const).flatMap((k) => (DETAIL[k].articles ?? []).map((a) => ({ ...a, k })));
@@ -79,7 +78,7 @@ export default function Home() {
                   alt={b.short}
                   accent={b.accent}
                   ratio="aspect-[16/10]"
-                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                  sizes="(max-width: 640px) 75vw, (max-width: 1024px) 50vw, 25vw"
                   className="[&_img]:transition-transform [&_img]:duration-700 group-hover:[&_img]:scale-105"
                 />
                 <span className="absolute top-3 left-3 rounded-full bg-white/95 px-2.5 py-1 text-xs font-medium text-ink">formerly {b.former}</span>
@@ -134,7 +133,7 @@ export default function Home() {
       <section aria-labelledby="figures" className="relative isolate overflow-hidden bg-navy-950 text-white">
         {hasImage("home-figures-bg") && (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src="/assets/img/home-figures-bg.webp" srcSet="/assets/img/home-figures-bg-960x540.webp 960w, /assets/img/home-figures-bg.webp 1920w" sizes="100vw" alt="" width={1920} height={1080} loading="lazy" className="absolute inset-0 -z-20 h-full w-full object-cover opacity-25" />
+          <img src="/assets/img/home-figures-bg.webp" srcSet={srcSet("home-figures-bg")} sizes="100vw" alt="" width={1920} height={1080} loading="lazy" className="absolute inset-0 -z-20 h-full w-full object-cover opacity-25" />
         )}
         <div className="grid-bg absolute inset-0 -z-10" />
         <div className="container-x py-24 sm:py-28">
@@ -144,18 +143,18 @@ export default function Home() {
             </h2>
             <p className="max-w-md text-white/65">Each figure is published by the business that delivered it.</p>
           </div>
-          <dl className="mt-14 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10 md:grid-cols-4">
+          <div className="mt-14 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10 md:grid-cols-4">
             {GROUP_FIGURES.map((f) => {
               const b = f.source === "group" ? null : byKey(f.source);
               return (
-                <div key={f.label} className="bg-navy-950/80 p-6 backdrop-blur sm:p-8">
-                  <dd className="text-[40px] leading-none font-semibold tracking-tight tabular-nums sm:text-[52px]">{f.value}</dd>
-                  <dt className="mt-3 text-[15px] text-white/80">{f.label}</dt>
-                  <p className="mt-4 flex items-center gap-1.5 text-xs text-white/45">
+                <dl key={f.label} className="flex flex-col bg-navy-950/80 p-6 backdrop-blur sm:p-8">
+                  <dt className="order-2 mt-3 text-[15px] text-white/80">{f.label}</dt>
+                  <dd className="order-1 text-[40px] leading-none font-semibold tracking-tight tabular-nums sm:text-[52px]">{f.value}</dd>
+                  <dd className="order-3 mt-4 flex items-center gap-1.5 text-xs text-white/65">
                     <span className="h-1.5 w-1.5 rounded-full" style={{ background: b?.accent ?? "#e01b24" }} />
                     {b ? b.name : "ECS Group"}
-                  </p>
-                </div>
+                  </dd>
+                </dl>
               );
             })}
             <Link href="/projects/" className="group col-span-2 flex flex-col justify-between bg-brand-red p-6 sm:p-8">
@@ -164,7 +163,7 @@ export default function Home() {
                 <Arrow />
               </span>
             </Link>
-          </dl>
+          </div>
         </div>
       </section>
 
@@ -196,13 +195,13 @@ export default function Home() {
               const b = byKey(j.business);
               return (
                 <li key={j.stage} className="relative">
-                  <span className="relative z-10 mx-auto grid h-14 w-14 place-items-center rounded-full border-4 border-white text-lg font-semibold text-white shadow-md md:mx-0" style={{ background: b.accent }}>
+                  <span className="relative z-10 mx-auto grid h-14 w-14 place-items-center rounded-full border-4 border-white text-lg font-semibold text-white shadow-md md:mx-0" style={{ background: b.ink }}>
                     {k + 1}
                   </span>
                   <Link href={`/businesses/${b.key}/`} className="group mt-6 block overflow-hidden rounded-2xl border border-line bg-white transition-colors hover:border-ink/30">
-                    <Img name={`business-${b.image}-card`} alt="" ratio="aspect-[16/9]" accent={b.accent} sizes="(max-width: 768px) 100vw, 25vw" className="[&_img]:transition-transform [&_img]:duration-700 group-hover:[&_img]:scale-105" />
+                    <Img name={`business-${b.image}-card`} alt="" ratio="aspect-[16/9]" accent={b.accent} sizes="(max-width: 768px) 92vw, 25vw" className="[&_img]:transition-transform [&_img]:duration-700 group-hover:[&_img]:scale-105" />
                     <div className="p-5">
-                      <p className="text-sm font-medium" style={{ color: b.accent }}>{b.name}</p>
+                      <p className="text-sm font-medium" style={{ color: b.ink }}>{b.name}</p>
                       <h3 className="mt-1 text-xl font-semibold">{j.stage}</h3>
                       <p className="mt-2 text-[15px] leading-relaxed">{j.text}</p>
                     </div>
@@ -232,7 +231,7 @@ export default function Home() {
               const b = byKey(w.business);
               return (
                 <Link key={w.image} href={`/businesses/${b.key}/`} className={`group relative overflow-hidden rounded-2xl ${w.span}`}>
-                  <Img name={w.image} alt={w.caption} ratio="" sizes="(max-width: 768px) 100vw, 50vw" className="!absolute inset-0 [&_img]:transition-transform [&_img]:duration-700 group-hover:[&_img]:scale-105" />
+                  <Img name={w.image} alt={w.caption} ratio="" sizes="(max-width: 768px) 92vw, 50vw" className="!absolute inset-0 [&_img]:transition-transform [&_img]:duration-700 group-hover:[&_img]:scale-105" />
                   <div className="absolute inset-0 bg-gradient-to-t from-navy-950/85 via-transparent to-transparent" />
                   <div className="absolute inset-x-0 bottom-0 p-5">
                     <p className="flex items-center gap-2 text-xs font-medium text-white/70">
@@ -259,7 +258,7 @@ export default function Home() {
           <div className="grid gap-5 md:grid-cols-2">
             {INDUSTRIES.map((ind) => (
               <Link key={ind.key} href={`/industries/${ind.key}/`} className="group relative isolate flex min-h-[340px] flex-col justify-end overflow-hidden rounded-2xl p-7 text-white">
-                <Img name={pick(ind.image, INDUSTRY_FALLBACK[ind.image])} alt="" ratio="" sizes="(max-width: 768px) 100vw, 50vw" className="!absolute inset-0 -z-20 [&_img]:transition-transform [&_img]:duration-700 group-hover:[&_img]:scale-105" />
+                <Img name={pick(ind.image, INDUSTRY_FALLBACK[ind.image])} alt="" ratio="" sizes="(max-width: 768px) 92vw, 50vw" className="!absolute inset-0 -z-20 [&_img]:transition-transform [&_img]:duration-700 group-hover:[&_img]:scale-105" />
                 <div className="absolute inset-0 -z-10 bg-gradient-to-t from-navy-950 via-navy-950/70 to-navy-950/10" />
                 <h3 className="text-2xl font-semibold text-white">{ind.name}</h3>
                 <p className="mt-2 max-w-lg leading-relaxed text-white/80">{ind.intro}</p>
@@ -423,12 +422,12 @@ export default function Home() {
                     }`}
                   >
                     {a.image && (
-                      <Img name={a.image} alt="" ratio="" sizes={feature ? "(max-width: 1024px) 100vw, 50vw" : "(max-width: 640px) 100vw, 25vw"} className="!absolute inset-0 -z-20 [&_img]:transition-transform [&_img]:duration-700 group-hover:[&_img]:scale-110" />
+                      <Img name={a.image} alt="" ratio="" sizes={feature ? "(max-width: 1024px) 100vw, 50vw" : "(max-width: 640px) 92vw, 25vw"} className="!absolute inset-0 -z-20 [&_img]:transition-transform [&_img]:duration-700 group-hover:[&_img]:scale-110" />
                     )}
                     <div className="absolute inset-0 -z-10 bg-gradient-to-t from-navy-950 via-navy-950/45 to-transparent" />
                     <div className="absolute inset-x-0 top-0 -z-10 h-1" style={{ background: b.accent }} />
                     <div className="flex items-center justify-between gap-3 p-5">
-                      <span className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold text-white" style={{ background: b.accent }}>
+                      <span className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold text-white" style={{ background: b.ink }}>
                         {a.topic ?? "Guide"}
                       </span>
                       <span className="rounded-full bg-white/15 px-2.5 py-1 text-xs font-medium backdrop-blur">{b.name}</span>

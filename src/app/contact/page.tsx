@@ -185,7 +185,7 @@ export default function Contact() {
                       {d.whatsapp && <li className="flex items-center gap-2.5"><Icon name="chat" className="h-4 w-4 shrink-0" /><a className="text-navy hover:underline" href={d.whatsapp}>WhatsApp</a></li>}
                     </ul>
                     <div className="mt-auto flex flex-wrap gap-2 pt-6">
-                      <a href={b.url} className="btn h-10 px-4 text-sm text-white" style={{ background: b.accent }}>Visit website <External /></a>
+                      <a href={b.url} className="btn h-10 px-4 text-sm text-white" style={{ background: b.ink }}>Visit website <External /></a>
                       <Link href={`/businesses/${b.key}/`} className="btn h-10 border border-line px-4 text-sm text-ink hover:border-ink">About</Link>
                     </div>
                   </div>

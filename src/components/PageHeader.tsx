@@ -24,7 +24,7 @@ export default function PageHeader({
   const bg = image && hasImage(image) ? image : "home-figures-bg";
   return (
     <section className="relative isolate overflow-hidden bg-navy-950 text-white">
-      <Img name={bg} alt={imageAlt} priority accent={accent} ratio="" sizes="100vw" className="!absolute inset-0 -z-30 opacity-60 [&_img]:object-[70%_center]" />
+      <Img name={bg} alt={imageAlt} priority phone accent={accent} ratio="" sizes="100vw" className="!absolute inset-0 -z-30 opacity-60 [&_img]:object-[70%_center]" />
       <div className="absolute inset-0 -z-20 bg-gradient-to-r from-navy-950 via-navy-950/90 to-navy-950/25" />
       <div className="grid-bg absolute inset-0 -z-10" />
       <div aria-hidden="true" className="absolute -bottom-40 -left-32 -z-10 h-96 w-96 rounded-full blur-3xl" style={{ background: accent ? `${accent}55` : "rgba(224,27,36,0.25)" }} />

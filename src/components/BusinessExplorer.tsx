@@ -10,6 +10,7 @@ export interface ExplorerItem {
   url: string;
   domain: string;
   accent: string;
+  ink: string;
   image: string;
   tagline: string;
   lede: string;
@@ -94,7 +95,7 @@ export default function BusinessExplorer({ items }: { items: ExplorerItem[] }) {
             </p>
           )}
           <div className="mt-8 flex flex-wrap gap-3">
-            <a href={b.url} className="btn text-white" style={{ background: b.accent }}>
+            <a href={b.url} className="btn text-white" style={{ background: b.ink }}>
               Visit {b.domain} <Ext />
             </a>
             <Link href={`/businesses/${b.key}/`} className="btn border border-line bg-white text-ink hover:border-ink">

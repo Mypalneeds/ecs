@@ -99,7 +99,7 @@ export default async function BusinessPage({ params }: { params: Promise<{ slug:
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {d.services.map((x, k) => (
               <a key={x.href} href={x.href} className="group flex flex-col rounded-2xl border border-line bg-white p-7 transition-all hover:-translate-y-0.5 hover:border-ink/30">
-                <span className="text-sm font-semibold tabular-nums" style={{ color: b.accent }}>{String(k + 1).padStart(2, "0")}</span>
+                <span className="text-sm font-semibold tabular-nums" style={{ color: b.ink }}>{String(k + 1).padStart(2, "0")}</span>
                 <h3 className="mt-4 text-xl font-semibold group-hover:text-navy">{x.title}</h3>
                 <p className="mt-2 flex-1 leading-relaxed">{x.text}</p>
                 <span className="mt-6 inline-flex items-center gap-1.5 text-sm font-medium text-muted group-hover:text-navy">
@@ -118,7 +118,7 @@ export default async function BusinessPage({ params }: { params: Promise<{ slug:
             <ol className={`mt-12 grid gap-x-6 gap-y-10 sm:grid-cols-2 ${d.process.length > 4 ? "lg:grid-cols-5" : "lg:grid-cols-4"}`}>
               {d.process.map((p, k) => (
                 <li key={p.title} className="border-t-2 pt-5" style={{ borderColor: k === 0 ? b.accent : "var(--color-line)" }}>
-                  <span className="text-sm font-semibold tabular-nums" style={{ color: b.accent }}>Step {k + 1}</span>
+                  <span className="text-sm font-semibold tabular-nums" style={{ color: b.ink }}>Step {k + 1}</span>
                   <h3 className="mt-2 text-lg font-semibold">{p.title}</h3>
                   <p className="mt-1.5 text-[15px] leading-relaxed">{p.text}</p>
                 </li>
@@ -324,7 +324,7 @@ export default async function BusinessPage({ params }: { params: Promise<{ slug:
         <div className="container-x grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <h2 className="text-[28px] leading-[1.15] font-semibold sm:text-[32px]">{b.name} questions</h2>
-            <p className="mt-4 leading-relaxed">More answers on <a className="text-navy hover:underline" href={b.url}>{b.domain}</a>.</p>
+            <p className="mt-4 leading-relaxed">More answers on <a className="font-medium text-navy underline underline-offset-2" href={b.url}>{b.domain}</a>.</p>
           </div>
           <div className="lg:col-span-8">
             <FaqList items={d.faqs} />
@@ -339,7 +339,7 @@ export default async function BusinessPage({ params }: { params: Promise<{ slug:
             <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {d.articles.map((a) => (
                 <a key={a.href} href={a.href} className="group relative isolate flex min-h-[320px] flex-col overflow-hidden rounded-2xl bg-navy-950 text-white transition-transform duration-300 hover:-translate-y-1">
-                  {a.image && <Img name={a.image} alt="" ratio="" sizes="(max-width: 640px) 100vw, 25vw" className="!absolute inset-0 -z-20 [&_img]:transition-transform [&_img]:duration-700 group-hover:[&_img]:scale-110" />}
+                  {a.image && <Img name={a.image} alt="" ratio="" sizes="(max-width: 640px) 92vw, 25vw" className="!absolute inset-0 -z-20 [&_img]:transition-transform [&_img]:duration-700 group-hover:[&_img]:scale-110" />}
                   <div className="absolute inset-0 -z-10 bg-gradient-to-t from-navy-950 via-navy-950/45 to-transparent" />
                   <span className="m-5 self-start rounded-full px-3 py-1 text-xs font-semibold" style={{ background: b.accent }}>{a.topic ?? "Guide"}</span>
                   <div className="mt-auto p-6 pt-0">

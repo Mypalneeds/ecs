@@ -28,6 +28,8 @@ export interface Business {
   url: string;
   domain: string;
   accent: string;
+  /** The accent darkened to pass WCAG AA as text on white and paper. */
+  ink: string;
   image: string;
   tel: string;
   email: string;
@@ -48,6 +50,7 @@ export const BUSINESSES: Business[] = [
     url: "https://fers.com.ng/",
     domain: "fers.com.ng",
     accent: "#0b7fab",
+    ink: "#0a78a2",
     image: "fers",
     tel: "+234 912 345 6700",
     email: "info@fers.com.ng",
@@ -77,6 +80,7 @@ export const BUSINESSES: Business[] = [
     url: "https://epsnigeria.com.ng/",
     domain: "epsnigeria.com.ng",
     accent: "#d9601a",
+    ink: "#b8500f",
     image: "eps",
     tel: "+234 916 353 7258",
     email: "info@epsnigeria.com.ng",
@@ -106,6 +110,7 @@ export const BUSINESSES: Business[] = [
     url: "https://foodpacksolutions.com.ng/",
     domain: "foodpacksolutions.com.ng",
     accent: "#2f8a45",
+    ink: "#2b7f40",
     image: "foodpack",
     tel: "+234 902 824 1296",
     email: "info@foodpacksolutions.com.ng",
@@ -141,6 +146,7 @@ export const BUSINESSES: Business[] = [
     url: "https://creativebrandingsolutions.com.ng/",
     domain: "creativebrandingsolutions.com.ng",
     accent: "#b0236f",
+    ink: "#b0236f",
     image: "cbs",
     tel: "+234 806 000 1122",
     email: "hello@creativebrandingsolutions.com.ng",

@@ -80,7 +80,7 @@ export default function Testimonials({ limit, title = "What clients say", note }
           })}
           </div>
         </div>
-        {note && <p className="mt-10 text-sm text-white/50">{note}</p>}
+        {note && <p className="mt-10 text-sm text-white/65">{note}</p>}
       </div>
     </section>
   );

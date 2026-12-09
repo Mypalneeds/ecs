@@ -38,7 +38,7 @@ export default function Projects() {
               const b = byKey(c.business);
               return (
                 <article key={c.image} className="overflow-hidden rounded-2xl border border-line bg-white">
-                  <Img name={c.image} alt={`${c.client}: ${c.work}`} ratio="aspect-[16/9]" sizes="(max-width: 768px) 100vw, 33vw" />
+                  <Img name={c.image} alt={`${c.client}: ${c.work}`} ratio="aspect-[16/9]" sizes="(max-width: 768px) 92vw, 33vw" />
                   <div className="p-6">
                     <p className="flex items-center gap-2 text-sm text-muted">
                       <span className="h-2 w-2 rounded-full" style={{ background: b.accent }} />
@@ -76,9 +76,9 @@ export default function Projects() {
               return (
                 <article key={g.id} id={g.id} className="group flex scroll-mt-28 flex-col overflow-hidden rounded-3xl border border-line bg-white shadow-[0_24px_48px_-32px_rgba(11,18,32,0.35)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_36px_64px_-32px_rgba(11,18,32,0.45)]">
                   <div className="relative isolate h-56 overflow-hidden">
-                    {img && <Img name={g.image!} alt={g.title} ratio="" sizes="(max-width: 768px) 100vw, 50vw" className="!absolute inset-0 -z-20 [&_img]:transition-transform [&_img]:duration-700 group-hover:[&_img]:scale-105" />}
+                    {img && <Img name={g.image!} alt={g.title} ratio="" sizes="(max-width: 768px) 92vw, 50vw" className="!absolute inset-0 -z-20 [&_img]:transition-transform [&_img]:duration-700 group-hover:[&_img]:scale-105" />}
                     <div className="absolute inset-0 -z-10 bg-gradient-to-t from-navy-950/90 via-navy-950/30 to-transparent" />
-                    <span className="absolute top-4 left-4 rounded-full px-3 py-1 text-xs font-semibold text-white" style={{ background: b.accent }}>{b.name}</span>
+                    <span className="absolute top-4 left-4 rounded-full px-3 py-1 text-xs font-semibold text-white" style={{ background: b.ink }}>{b.name}</span>
                     <h3 className="absolute inset-x-6 bottom-5 text-2xl font-semibold text-white">{g.title}</h3>
                   </div>
                   <div className="flex flex-1 flex-col p-6">

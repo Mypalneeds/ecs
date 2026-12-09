@@ -53,7 +53,7 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
               return (
                 <li key={r.business} className="group flex flex-col overflow-hidden rounded-3xl border border-line bg-white shadow-[0_24px_48px_-32px_rgba(11,18,32,0.35)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_36px_64px_-32px_rgba(11,18,32,0.45)]">
                   <div className="relative">
-                    {pic && <Img name={pic} alt={r.text} ratio="aspect-[16/10]" accent={b.accent} sizes="(max-width: 768px) 100vw, 50vw" className="[&_img]:transition-transform [&_img]:duration-700 group-hover:[&_img]:scale-105" />}
+                    {pic && <Img name={pic} alt={r.text} ratio="aspect-[16/10]" accent={b.accent} sizes="(max-width: 768px) 92vw, 50vw" className="[&_img]:transition-transform [&_img]:duration-700 group-hover:[&_img]:scale-105" />}
                     <div className="absolute inset-0 bg-gradient-to-t from-navy-950/70 via-transparent to-transparent" />
                     <span className="absolute top-4 left-4 grid h-10 w-10 place-items-center rounded-full bg-white text-sm font-bold text-ink tabular-nums shadow">{n + 1}</span>
                     <span className="absolute bottom-4 left-4 flex items-center gap-2 rounded-full bg-white/95 py-1 pr-3 pl-1 text-sm font-semibold text-ink">
@@ -89,7 +89,7 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
           <div className="mt-8 grid gap-5 sm:grid-cols-3">
             {INDUSTRIES.filter((o) => o.key !== i.key).map((o) => (
               <Link key={o.key} href={`/industries/${o.key}/`} className="group relative isolate flex min-h-[220px] flex-col justify-end overflow-hidden rounded-2xl p-6 text-white">
-                <Img name={o.image} alt="" ratio="" sizes="(max-width: 640px) 100vw, 33vw" className="!absolute inset-0 -z-20 [&_img]:transition-transform [&_img]:duration-700 group-hover:[&_img]:scale-105" />
+                <Img name={o.image} alt="" ratio="" sizes="(max-width: 640px) 92vw, 33vw" className="!absolute inset-0 -z-20 [&_img]:transition-transform [&_img]:duration-700 group-hover:[&_img]:scale-105" />
                 <div className="absolute inset-0 -z-10 bg-gradient-to-t from-navy-950 via-navy-950/50 to-transparent" />
                 <span className="text-xl font-semibold">{o.name}</span>
                 <span className="mt-2 inline-flex items-center gap-1.5 text-sm text-white/80">See the solution <Arrow /></span>

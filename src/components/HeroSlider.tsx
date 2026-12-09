@@ -4,7 +4,8 @@ import { useCallback, useEffect, useRef, useState } from "react";
 
 export interface Slide {
   image: string;
-  small?: string;
+  srcSet?: string;
+  mobile?: string;
   kicker: string;
   title: string;
   text: string;
@@ -19,12 +20,16 @@ const INTERVAL = 6500;
 export default function HeroSlider({ slides }: { slides: Slide[] }) {
   const [i, setI] = useState(0);
   const [paused, setPaused] = useState(false);
+  const [warm, setWarm] = useState(false);
   const reduced = useRef(false);
   const n = slides.length;
   const go = useCallback((k: number) => setI(((k % n) + n) % n), [n]);
 
   useEffect(() => {
     reduced.current = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    // Load the other slides' photos only once the first slide is on screen.
+    const t = setTimeout(() => setWarm(true), 2500);
+    return () => clearTimeout(t);
   }, []);
   useEffect(() => {
     if (paused || reduced.current || n < 2) return;
@@ -58,18 +63,24 @@ export default function HeroSlider({ slides }: { slides: Slide[] }) {
               aria-hidden={!active}
               className={`relative col-start-1 row-start-1 transition-opacity duration-700 ${active ? "z-10 opacity-100" : "pointer-events-none z-0 opacity-0"}`}
             >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={`/assets/img/${s.image}.webp`}
-                srcSet={s.small ? `/assets/img/${s.small} 960w, /assets/img/${s.image}.webp 1920w` : undefined}
-                sizes="100vw"
-                alt=""
-                width={1920}
-                height={1080}
-                loading={k === 0 ? "eager" : "lazy"}
-                fetchPriority={k === 0 ? "high" : undefined}
-                className={`absolute inset-0 -z-10 h-full w-full object-cover transition-transform duration-[7000ms] ease-out ${active ? "scale-105" : "scale-100"}`}
-              />
+              {(k === 0 || warm || active) && (
+                <picture>
+                  {s.mobile && <source media="(max-width: 640px)" srcSet={s.mobile} />}
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={`/assets/img/${s.image}.webp`}
+                    srcSet={s.srcSet}
+                    sizes="100vw"
+                    alt=""
+                    width={1920}
+                    height={1080}
+                    loading={k === 0 ? "eager" : "lazy"}
+                    fetchPriority={k === 0 ? "high" : undefined}
+                    decoding={k === 0 ? undefined : "async"}
+                    className={`absolute inset-0 -z-10 h-full w-full object-cover transition-transform duration-[7000ms] ease-out ${active ? "scale-105" : "scale-100"}`}
+                  />
+                </picture>
+              )}
               <div className="absolute inset-0 -z-10 bg-gradient-to-r from-navy-950 via-navy-950/85 to-navy-950/35" />
               <div className="container-x flex min-h-[540px] flex-col justify-center pt-14 pb-40 sm:pb-48 sm:min-h-[680px] lg:min-h-[740px]">
                 <div className="max-w-2xl">

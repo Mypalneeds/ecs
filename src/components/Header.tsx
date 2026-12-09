@@ -29,7 +29,7 @@ export default function Header() {
             <span className="hidden xl:inline">Mon to Fri, 8am to 5pm WAT</span>
           </p>
           <nav aria-label="Group websites" className="flex items-center gap-4">
-            <span className="hidden text-white/45 lg:inline">Our websites</span>
+            <span className="hidden text-white/65 lg:inline">Our websites</span>
             {BUSINESSES.map((b) => (
               <a key={b.key} href={b.url} className="flex items-center gap-1.5 hover:text-white">
                 <span className="h-1.5 w-1.5 rounded-full" style={{ background: b.accent }} />
@@ -44,7 +44,7 @@ export default function Header() {
         <div className="container-x flex h-[72px] items-center justify-between gap-8">
           <Link href="/" aria-label="ECS Group home" className="shrink-0">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/assets/logo.png" alt="ECS Innovative Solutions" width={266} height={100} className="h-10 w-auto" />
+            <img src="/assets/logo.webp" alt="ECS Innovative Solutions" width={212} height={80} className="h-10 w-auto" />
           </Link>
 
           <nav aria-label="Main" className="hidden h-full items-center gap-5 lg:flex xl:gap-7">
@@ -79,7 +79,7 @@ export default function Header() {
                   </div>
                   <div className="col-span-3 flex flex-col justify-between rounded-xl bg-navy-950 p-6 text-white">
                     <div>
-                      <p className="text-xs font-semibold tracking-[0.14em] text-white/50 uppercase">ECS Group</p>
+                      <p className="text-xs font-semibold tracking-[0.14em] text-white/65 uppercase">ECS Group</p>
                       <p className="mt-3 text-lg leading-snug font-semibold">One group, four specialists, every stage of your project.</p>
                     </div>
                     <Link href="/businesses/" className="mt-6 inline-flex items-center gap-1.5 text-sm font-medium text-white hover:underline">

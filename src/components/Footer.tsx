@@ -26,7 +26,7 @@ export default function Footer() {
                 {b.name}
                 <Arrow className="opacity-0 transition-opacity group-hover:opacity-100" />
               </a>
-              <p className="mt-1 text-sm text-white/45">formerly {b.former} · {b.domain}</p>
+              <p className="mt-1 text-sm text-white/65">formerly {b.former} · {b.domain}</p>
               <ul className="mt-5 space-y-2.5 text-[14px]">
                 {DETAIL[b.key].services.map((s) => (
                   <li key={s.href}>
@@ -48,7 +48,7 @@ export default function Footer() {
         <div className="md:col-span-5">
           <div className="inline-block rounded-md bg-white px-3 py-2">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/assets/logo.png" alt="ECS Innovative Solutions" width={266} height={100} className="h-9 w-auto" loading="lazy" />
+            <img src="/assets/logo.webp" alt="ECS Innovative Solutions" width={212} height={80} className="h-9 w-auto" loading="lazy" />
           </div>
           <p className="mt-6 max-w-sm leading-relaxed">
             {COMPANY.legalName}. The Lagos group behind four specialist B2B businesses, serving Nigeria since {COMPANY.founded}.
