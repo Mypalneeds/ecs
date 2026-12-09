@@ -152,7 +152,7 @@ export default function Home() {
                 </div>
               );
             })}
-            <Link href="/projects/" className="group flex flex-col justify-between bg-brand-red p-6 sm:p-8">
+            <Link href="/projects/" className="group col-span-2 flex flex-col justify-between bg-brand-red p-6 sm:p-8">
               <span className="text-lg leading-snug font-semibold">See the projects behind the numbers</span>
               <span className="mt-6 grid h-10 w-10 place-items-center rounded-full bg-white text-brand-red transition-transform group-hover:translate-x-1">
                 <Arrow />

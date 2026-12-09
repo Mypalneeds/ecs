@@ -182,6 +182,9 @@ export const DETAIL: Record<BusinessKey, Detail> = {
 // Group-wide figures, each from the business that publishes it.
 export const GROUP_FIGURES: { value: string; label: string; source: BusinessKey | "group" }[] = [
   { value: "2009", label: "ECS founded in Lagos", source: "group" },
+  { value: "50+", label: "Years of experience and expertise", source: "group" },
+  { value: "1,000+", label: "Satisfied customers across Nigeria", source: "group" },
+  { value: "25+", label: "Global partners", source: "group" },
   { value: "500+", label: "Warehouse projects", source: "eps-nigeria" },
   { value: "150+", label: "Supermarkets fitted", source: "fers" },
   { value: "130+", label: "Cold rooms installed", source: "fers" },
