@@ -15,12 +15,15 @@
   "foodpack-coffee": "Paper coffee cup with lid.",
   "foodpack-ice": "Striped paper ice cream cup with three scoops.",
   "foodpack-paper": "Kraft paper takeaway bag with food around it.",
-  "industry-retail": "Shoppers in a Nigerian supermarket beside island freezers and stocked shelving.",
-  "industry-bakery-qsr": "Bakery café with a cake display chiller and deck ovens.",
-  "industry-warehouse": "Heavy-duty pallet racking loaded with goods in a warehouse.",
-  "industry-fmcg": "Supermarket aisle with branded promotional display stands.",
+  "industry-retail": "Supermarket with checkout counter, chest freezers and stocked shelving.",
+  "industry-bakery-qsr": "Bakery counter with bread shelves, a pastry display and takeaway packaging.",
+  "industry-warehouse": "Warehouse aisle with pallet and cantilever racking and a forklift.",
+  "industry-fmcg": "Branded shelf display unit in a supermarket aisle.",
   "projects-retail": "Shopper choosing frozen food from a supermarket island freezer.",
-  "projects-warehouse": "Multi-tier racking platform with stairs installed for DAG Industries.",
-  "contact-hero": "ECS consultant discussing a project with a client in a warehouse.",
-  "certifications-hero": "Engineer inspecting pallet racking with a tablet."
+  "projects-warehouse": "Empty pallet racking installed in a large warehouse.",
+  "contact-hero": "ECS reception desk in navy and red.",
+  "certifications-hero": "Quality control bench with paper cups, scales and inspection tools.",
+  "404": "Warehouse aisle with red and grey pallet racking.",
+  "extra-kitchen-equipment": "Stainless steel commercial kitchen with combi oven and gas range.",
+  "extra-paper-packaging": "Paper cups, bowls and food trays on a stainless steel counter."
 }

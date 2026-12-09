@@ -30,7 +30,7 @@ export default function Contact() {
         title="Let's talk about your project"
         lead="Tell us what you are planning: a store, kitchen, warehouse, packaging run or campaign. We route every enquiry to the right ECS business and reply within one working day."
         image="contact-hero"
-        imageAlt="ECS consultant discussing a project with a client"
+        imageAlt="ECS reception desk"
       >
         <a className={btn.primary} href="#enquiry">Send an enquiry</a>
         <a className={btn.outline} href={wa}>WhatsApp us</a>

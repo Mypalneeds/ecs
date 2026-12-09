@@ -26,7 +26,7 @@ export default function Certifications() {
         title="Certifications and partners"
         lead="Our businesses work to international standards and with global partners, so clients get the quality they would expect anywhere, installed and supported in Nigeria."
         image="certifications-hero"
-        imageAlt="An EPS Nigeria engineer inspecting pallet racking"
+        imageAlt="Quality control bench with paper cups and inspection tools"
       />
       <section className="section">
         <div className="container-x">

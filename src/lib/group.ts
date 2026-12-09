@@ -59,7 +59,7 @@ export const DETAIL: Record<BusinessKey, Detail> = {
       { title: "Bakery equipment in Nigeria: setup types, costs and suppliers", href: "https://fers.com.ng/blog/post.php?slug=bakery-equipment-nigeria-setup-types-costs-and-suppliers", image: "fers-g3", topic: "Bakery" },
       { title: "Walk-in cold rooms vs blast chillers", href: "https://fers.com.ng/blog/post.php?slug=walk-in-cold-rooms-vs-blast-chillers", image: "fers-g4", topic: "Cold storage" },
       { title: "Supermarket shelving buying guide for Nigeria", href: "https://fers.com.ng/blog/post.php?slug=supermarket-shelving-buying-guide-nigeria", image: "fers-g1", topic: "Retail" },
-      { title: "Setting up a commercial kitchen in Lagos, step by step", href: "https://fers.com.ng/blog/post.php?slug=setting-up-a-commercial-kitchen-in-lagos-a-step-by-step-guide-with-kitchen-equipment-supplier-lagos", image: "fers-g2", topic: "Kitchens" },
+      { title: "Setting up a commercial kitchen in Lagos, step by step", href: "https://fers.com.ng/blog/post.php?slug=setting-up-a-commercial-kitchen-in-lagos-a-step-by-step-guide-with-kitchen-equipment-supplier-lagos", image: "extra-kitchen-equipment", topic: "Kitchens" },
     ],
   },
   "eps-nigeria": {
@@ -139,7 +139,7 @@ export const DETAIL: Record<BusinessKey, Detail> = {
     ],
     articles: [
       { title: "Custom food packaging in Nigeria", href: "https://foodpacksolutions.com.ng/blog/post.php?slug=custom-food-packaging-in-nigeria", image: "foodpack-g1", topic: "Custom print" },
-      { title: "Takeaway packaging supplier in Nigeria: what to look for", href: "https://foodpacksolutions.com.ng/blog/post.php?slug=takeaway-packaging-supplier-in-nigeria-what-to-look-for", image: "foodpack-g2", topic: "Takeaway" },
+      { title: "Takeaway packaging supplier in Nigeria: what to look for", href: "https://foodpacksolutions.com.ng/blog/post.php?slug=takeaway-packaging-supplier-in-nigeria-what-to-look-for", image: "extra-paper-packaging", topic: "Takeaway" },
       { title: "Paper cups supplier in Nigeria for food and beverage businesses", href: "https://foodpacksolutions.com.ng/blog/post.php?slug=paper-cups-supplier-in-nigeria-reliable-partner-for-food-and-beverage-businesses", image: "foodpack-g4", topic: "Cups" },
       { title: "Where to buy paper packaging for your food business in Lagos", href: "https://foodpacksolutions.com.ng/blog/post.php?slug=where-to-buy-paper-packaging-for-your-food-business-in-lagos", image: "foodpack-g6", topic: "Buying guide" },
     ],
