@@ -11,7 +11,7 @@ const Chevron = () => (
   </svg>
 );
 
-const link = "text-[15px] font-medium text-body transition-colors hover:text-ink";
+const link = "whitespace-nowrap text-[15px] font-medium text-body transition-colors hover:text-ink";
 
 export default function Header() {
   return (
@@ -47,7 +47,7 @@ export default function Header() {
             <img src="/assets/logo.png" alt="ECS Innovative Solutions" width={266} height={100} className="h-10 w-auto" />
           </Link>
 
-          <nav aria-label="Main" className="hidden h-full items-center gap-7 lg:flex">
+          <nav aria-label="Main" className="hidden h-full items-center gap-5 lg:flex xl:gap-7">
             <Link href="/about/" className={link}>About</Link>
 
             {/* Businesses mega menu */}
@@ -110,9 +110,10 @@ export default function Header() {
             </Dropdown>
 
             <Link href="/projects/" className={link}>Projects</Link>
-            <Link href="/certifications/" className={link}>Standards</Link>
+            <Link href="/certifications/" className={`${link} hidden xl:inline`}>Standards</Link>
             <Link href="/csr/" className={link}>CSR</Link>
             <Link href="/faq/" className={link}>FAQ</Link>
+            <Link href="/contact/" className={link}>Contact</Link>
           </nav>
 
           <div className="flex items-center gap-3">

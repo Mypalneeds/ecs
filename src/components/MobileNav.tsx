@@ -13,6 +13,7 @@ const ITEMS = [
   { label: "Standards", href: "/certifications/" },
   { label: "CSR", href: "/csr/" },
   { label: "FAQ", href: "/faq/" },
+  { label: "Contact us", href: "/contact/" },
 ];
 
 export default function MobileNav() {
