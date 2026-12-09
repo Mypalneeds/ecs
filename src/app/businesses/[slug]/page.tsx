@@ -8,6 +8,7 @@ import { faqLd, graph, pageMeta } from "@/lib/seo";
 import { DETAIL } from "@/lib/group";
 import { BIZ_LOGO, BUSINESS_CLIENTS, GALLERY, PARTNER_LOGOS, PORTRAIT_GALLERY } from "@/lib/assets";
 import Img from "@/components/Img";
+import { Icon, iconFor } from "@/components/Icons";
 import ALT from "@data/alt-text.json";
 
 export const dynamicParams = false;
@@ -135,12 +136,20 @@ export default async function BusinessPage({ params }: { params: Promise<{ slug:
               <div>
                 <h2 className="eyebrow text-white/55">Standards</h2>
                 <ul className="mt-5 space-y-3">
-                  {d.standards.map((x) => (
-                    <li key={x} className="flex gap-3 text-[17px] leading-snug">
-                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full" style={{ background: b.accent }} />
-                      {x}
-                    </li>
-                  ))}
+                  {d.standards.map((x) => {
+                    const [head, rest] = x.includes("(") ? [x.slice(0, x.indexOf("(")).trim(), x.slice(x.indexOf("(") + 1).replace(/\)$/, "")] : [x, ""];
+                    return (
+                      <li key={x} className="flex gap-4 rounded-2xl border border-white/10 bg-white/[0.04] p-4 backdrop-blur">
+                        <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl text-white" style={{ background: b.accent }}>
+                          <Icon name={iconFor(x)} />
+                        </span>
+                        <span>
+                          <span className="block font-semibold text-white">{head}</span>
+                          {rest && <span className="mt-0.5 block text-sm leading-snug text-white/60">{rest}</span>}
+                        </span>
+                      </li>
+                    );
+                  })}
                 </ul>
               </div>
             )}
@@ -163,11 +172,16 @@ export default async function BusinessPage({ params }: { params: Promise<{ slug:
               </div>
             )}
             {d.clients && !BUSINESS_CLIENTS[b.key] && (
-              <div>
+              <div className="md:col-span-2">
                 <h2 className="eyebrow text-white/55">{b.key === "foodpack-solutions" ? "Who buys" : "Clients include"}</h2>
-                <ul className="mt-5 flex flex-wrap gap-2">
+                <ul className="mt-5 grid grid-cols-2 gap-3 lg:grid-cols-4">
                   {d.clients.map((x) => (
-                    <li key={x} className="rounded-full bg-white/10 px-3.5 py-1.5 text-[15px]">{x}</li>
+                    <li key={x} className="group flex flex-col items-start gap-4 rounded-2xl border border-white/10 bg-white/[0.04] p-5 transition-colors hover:border-white/25 hover:bg-white/[0.08]">
+                      <span className="grid h-14 w-14 place-items-center rounded-2xl text-white transition-transform group-hover:-translate-y-0.5" style={{ background: b.accent }}>
+                        <Icon name={iconFor(x)} className="h-7 w-7" />
+                      </span>
+                      <span className="text-[16px] leading-snug font-semibold text-white">{x}</span>
+                    </li>
                   ))}
                 </ul>
               </div>
