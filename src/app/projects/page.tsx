@@ -6,17 +6,17 @@ import { JsonLd } from "@/components/ui";
 import { byKey, type BusinessKey } from "@/lib/content";
 import { Arrow, External } from "@/components/ui";
 import { graph, pageMeta } from "@/lib/seo";
-import { CASES, CLIENT_LOGOS } from "@/lib/assets";
+import { CASES, CLIENT_LOGOS, logoFor } from "@/lib/assets";
 
 const T = "Projects and Clients | ECS Group Nigeria";
 const D = "Supermarket fit-outs, warehouse racking projects, packaging and promotions delivered by ECS Group businesses for clients across Nigeria and West Africa.";
 export const metadata = pageMeta("/projects/", T, D);
 
 const GROUPS: { id: string; title: string; k: BusinessKey; image?: string; items: string[] }[] = [
-  { id: "retail", title: "Retail, kitchen and bakery fit-outs", k: "fers", image: "projects-retail", items: ["Hartleys Supermarket, Lagos", "Market Square Supermarket, Lagos", "Ponitec Supermarket", "Blenco Supermarket", "Jendol Supermarket, Lagos", "Winnie Supermarket, Lagos", "Spices Bakery, Delta", "Abbys Bakery, Abuja"] },
-  { id: "warehousing", title: "Warehouse racking and storage", k: "eps-nigeria", image: "projects-warehouse", items: ["DAG Industries (Bajaj), Lagos", "CFAO Group, Côte d'Ivoire and Cameroon", "May and Baker Nigeria Plc, Lagos", "SKG Pharma, Lagos", "Cummins West Africa, Lagos"] },
+  { id: "retail", title: "Retail, kitchen and bakery fit-outs", k: "fers", image: "projects-retail", items: ["Hartleys Supermarket, Lagos", "Market Square Supermarket, Lagos", "Jendol Supermarket, Lagos", "Justrite Superstore", "Blenco Supermarket", "Shoprite", "Kilimanjaro", "Chicken Republic"] },
+  { id: "warehousing", title: "Warehouse racking and storage", k: "eps-nigeria", image: "projects-warehouse", items: ["Dangote", "Nestlé", "Nigerian Breweries", "Cummins West Africa, Lagos", "May and Baker Nigeria Plc, Lagos", "SKG Pharma, Lagos", "Emzor", "DAG Industries (Bajaj), Lagos"] },
   { id: "packaging", title: "Food packaging", k: "foodpack-solutions", image: "foodpack-g1", items: ["Kellogg Tolaram Nigeria", "Nestlé", "KFC", "Cold Stone Creamery", "Pinkberry"] },
-  { id: "promotions", title: "Promotions and branding", k: "creative-branding-solutions", image: "work-pos", items: ["Nestlé", "Unilever", "Cadbury", "Diageo", "Procter & Gamble", "Promasidor", "Pepsi (Lagos City Marathon promotions)"] },
+  { id: "promotions", title: "Promotions and branding", k: "creative-branding-solutions", image: "work-pos", items: ["Nestlé", "Unilever", "Cadbury", "Diageo", "Procter & Gamble", "Promasidor", "Pepsi"] },
 ];
 
 export default function Projects() {
@@ -82,12 +82,20 @@ export default function Projects() {
                     <h3 className="absolute inset-x-6 bottom-5 text-2xl font-semibold text-white">{g.title}</h3>
                   </div>
                   <div className="flex flex-1 flex-col p-6">
-                    <ul className="flex flex-wrap gap-2">
-                      {g.items.map((x) => (
-                        <li key={x} className="rounded-full border px-3.5 py-1.5 text-[14px] font-medium text-ink" style={{ borderColor: `${b.accent}55`, background: `${b.accent}0d` }}>
-                          {x}
-                        </li>
-                      ))}
+                    <ul className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+                      {g.items.map((x) => {
+                        const src = logoFor(x);
+                        return (
+                          <li key={x} title={x} className="grid h-20 place-items-center rounded-xl border bg-white p-2 text-center" style={{ borderColor: `${b.accent}40` }}>
+                            {src ? (
+                              // eslint-disable-next-line @next/next/no-img-element
+                              <img src={src} alt={x} loading="lazy" className="max-h-14 max-w-full object-contain" />
+                            ) : (
+                              <span className="text-[13px] leading-tight font-bold text-ink">{x.split(",")[0].replace(/ \(.*\)/, "")}</span>
+                            )}
+                          </li>
+                        );
+                      })}
                     </ul>
                     <div className="mt-auto flex flex-wrap gap-5 pt-6 text-[15px] font-medium">
                       <a href={`/businesses/${b.key}/`} className="inline-flex items-center gap-1.5 text-navy">{b.name} in ECS Group <Arrow /></a>

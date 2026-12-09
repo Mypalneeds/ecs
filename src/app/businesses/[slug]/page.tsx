@@ -6,7 +6,7 @@ import { Arrow, External, JsonLd, btn } from "@/components/ui";
 import { BUSINESSES, INDUSTRIES, SITE } from "@/lib/content";
 import { faqLd, graph, pageMeta } from "@/lib/seo";
 import { DETAIL } from "@/lib/group";
-import { BIZ_LOGO, GALLERY, PARTNER_LOGOS, PORTRAIT_GALLERY } from "@/lib/assets";
+import { BIZ_LOGO, BUSINESS_CLIENTS, GALLERY, PARTNER_LOGOS, PORTRAIT_GALLERY } from "@/lib/assets";
 import Img from "@/components/Img";
 import ALT from "@data/alt-text.json";
 
@@ -130,7 +130,7 @@ export default async function BusinessPage({ params }: { params: Promise<{ slug:
       {(d.partners || d.clients || d.standards) && (
         <section className="relative isolate overflow-hidden bg-navy-950 text-white">
           <div className="grid-bg absolute inset-0 -z-10" />
-          <div className="container-x grid gap-12 py-20 md:grid-cols-3">
+          <div className="container-x grid gap-12 py-20 empty:hidden md:grid-cols-3">
             {d.standards && (
               <div>
                 <h2 className="eyebrow text-white/55">Standards</h2>
@@ -147,14 +147,22 @@ export default async function BusinessPage({ params }: { params: Promise<{ slug:
             {d.partners && (
               <div>
                 <h2 className="eyebrow text-white/55">Brands and partners</h2>
-                <ul className="mt-5 flex flex-wrap gap-2">
-                  {d.partners.map((x) => (
-                    <li key={x} className="rounded-full border border-white/15 px-3.5 py-1.5 text-[15px]">{x}</li>
-                  ))}
+                <ul className="mt-5 grid grid-cols-3 gap-2">
+                  {d.partners.map((x) => {
+                    const logo = PARTNER_LOGOS.find((p) => x.startsWith(p.name));
+                    return logo ? (
+                      <li key={x} className="grid h-14 place-items-center rounded-lg bg-white p-2" title={x}>
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img src={logo.src} alt={x} loading="lazy" className="max-h-10 max-w-full object-contain" />
+                      </li>
+                    ) : (
+                      <li key={x} className="grid h-14 place-items-center rounded-lg border border-white/15 px-2 text-center text-[14px] font-semibold">{x}</li>
+                    );
+                  })}
                 </ul>
               </div>
             )}
-            {d.clients && (
+            {d.clients && !BUSINESS_CLIENTS[b.key] && (
               <div>
                 <h2 className="eyebrow text-white/55">{b.key === "foodpack-solutions" ? "Who buys" : "Clients include"}</h2>
                 <ul className="mt-5 flex flex-wrap gap-2">
@@ -165,6 +173,23 @@ export default async function BusinessPage({ params }: { params: Promise<{ slug:
               </div>
             )}
           </div>
+          {BUSINESS_CLIENTS[b.key] && (
+            <div className="container-x pb-20 [:empty+&]:pt-20">
+              <h2 className="eyebrow text-white/55">Clients include</h2>
+              <ul className={`mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4 ${BUSINESS_CLIENTS[b.key]!.length === 7 ? "lg:grid-cols-7" : "lg:grid-cols-6"}`}>
+                {BUSINESS_CLIENTS[b.key]!.map((c) => (
+                  <li key={c.name} className="grid h-24 place-items-center rounded-xl bg-white p-3 transition-transform duration-300 hover:-translate-y-1" title={c.name}>
+                    {c.src ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img src={c.src} alt={c.name} loading="lazy" className="max-h-16 max-w-full object-contain" />
+                    ) : (
+                      <span className="text-center text-lg leading-tight font-bold tracking-tight text-ink">{c.name}</span>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
         </section>
       )}
 
@@ -248,16 +273,6 @@ export default async function BusinessPage({ params }: { params: Promise<{ slug:
                 );
               })}
             </div>
-            {PARTNER_LOGOS.some((p) => p.business === b.key) && (
-              <ul className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-5">
-                {PARTNER_LOGOS.filter((p) => p.business === b.key).map((p) => (
-                  <li key={p.name} className="grid h-20 place-items-center rounded-xl border border-line bg-white p-4">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={p.src} alt={p.name} loading="lazy" className="max-h-12 w-auto object-contain" />
-                  </li>
-                ))}
-              </ul>
-            )}
           </div>
         </section>
       )}

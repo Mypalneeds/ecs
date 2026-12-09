@@ -88,3 +88,49 @@ export const CASES: { image: string; client: string; place: string; work: string
   { image: "project-dag-industries", client: "DAG Industries", place: "Shagamu, Ogun", work: "Heavy-duty racking with a multi-tier platform and stairs.", date: "Feb to Apr 2023", business: "eps-nigeria" },
   { image: "project-cold-store", client: "Cold-store warehouse", place: "Nigeria", work: "Warehouse racking for a cold-store distribution facility.", date: "EPS Nigeria installation", business: "eps-nigeria" },
 ];
+
+// Client logos shown on fers.com.ng.
+export const FERS_CLIENT_LOGOS: { name: string; src: string }[] = [
+  ["Kilimanjaro", "fers-kilimanjaro"], ["Hartleys", "fers-hartleys"], ["TotalEnergies", "fers-totalenergies"], ["Black Bell", "fers-black-bell"],
+  ["Market Square", "fers-market-square"], ["Bokku!", "fers-bokku"], ["Cold Stone Creamery", "fers-cold-stone-creamery"], ["Jendol", "fers-jendol"],
+  ["Genesis", "fers-genesis"], ["Justrite", "fers-justrite"], ["Cilantro", "fers-cilantro"], ["Eat 'N' Go", "fers-eat-n-go"],
+  ["Chicken Republic", "fers-chicken-republic"], ["Ojájá More", "fers-oj-j-more"], ["Karma", "fers-karma"], ["7Up", "fers-7up"],
+  ["Goodies", "fers-goodies"], ["Annie", "fers-annie"], ["SPAR", "fers-spar"], ["Shoprite", "fers-shoprite"], ["KFC", "fers-kfc"],
+  ["Hard Rock Cafe", "fers-hard-rock-cafe"], ["Hypercity", "fers-hypercity"], ["Blenco", "fers-blenco"], ["Dodo Pizza", "fers-dodo-pizza"],
+  ["Everyday", "fers-everyday"], ["Roban Stores", "fers-roban-stores"], ["Prime Mart", "fers-prime-mart"], ["Hallmark", "fers-hallmark"],
+  ["Costcutter", "fers-costcutter"],
+].map(([name, f]) => ({ name, src: `/assets/logos/clients/${f}.webp` }));
+
+/** Client logos per business; a name without a file renders as a wordmark tile. */
+export const BUSINESS_CLIENTS: Partial<Record<BusinessKey, { name: string; src?: string }[]>> = {
+  fers: FERS_CLIENT_LOGOS,
+  "eps-nigeria": CLIENT_LOGOS,
+  "creative-branding-solutions": [
+    { name: "Nestlé", src: "/assets/logos/clients/nestle.webp" },
+    { name: "Unilever" },
+    { name: "Cadbury", src: "/assets/logos/clients/cadbury.webp" },
+    { name: "Diageo" },
+    { name: "Procter & Gamble" },
+    { name: "Promasidor", src: "/assets/logos/clients/promasidor.webp" },
+    { name: "Pepsi", src: "/assets/logos/clients/pepsi.webp" },
+  ],
+};
+
+const ALL_LOGOS = [
+  ...FERS_CLIENT_LOGOS,
+  ...CLIENT_LOGOS,
+  { name: "Cadbury", src: "/assets/logos/clients/cadbury.webp" },
+  { name: "Pepsi", src: "/assets/logos/clients/pepsi.webp" },
+  { name: "Cummins West Africa", src: "/assets/logos/clients/cummins.webp" },
+  { name: "May and Baker", src: "/assets/logos/clients/may-baker.webp" },
+  { name: "SKG Pharma", src: "/assets/logos/clients/skg-pharma.webp" },
+  { name: "Kellogg", src: "/assets/logos/clients/kelloggs.webp" },
+  { name: "Pinkberry", src: "/assets/logos/clients/pinkberry.webp" },
+];
+const norm = (s: string) => s.toLowerCase().normalize("NFD").replace(/[^a-z0-9]+/g, " ").trim();
+
+/** Logo for a client named in running text, such as "Hartleys Supermarket, Lagos". */
+export function logoFor(name: string) {
+  const n = norm(name);
+  return ALL_LOGOS.find((l) => n.startsWith(norm(l.name)))?.src;
+}
